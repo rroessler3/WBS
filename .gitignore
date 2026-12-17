@@ -1,0 +1,29 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+.github-recovery-codes*
+github-recovery-codes*
+# Local tooling, exports and caches
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/
+node_modules/
+# Internal workspaces must not be committed to this public repository.
+.obsidian/
+Vault/
+WBS-Vault/
+GEDAECHTNIS.md
+CHECKPOINT.md
+ERROR_LOG.md
+HANGUPS.md
