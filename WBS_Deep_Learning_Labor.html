@@ -1,0 +1,292 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WBS | Deep Learning Lab</title><style>
+:root{--ink:#17263a;--muted:#52647a;--line:#dce4ef;--bg:#edf2f7;--panel:#fff;--blue:#2458c6;--teal:#087c72;--red:#b83851;--nav:#111e31;--lime:#d9ff59}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.55 system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.055em;line-height:1.04}h2{font-size:1.5rem;letter-spacing:-.035em}h3{font-size:1.04rem}a{color:var(--blue)}.top{background:var(--nav);color:white}.top-inner{max-width:1460px;margin:auto;padding:28px 30px 35px}.brand{font-weight:750;letter-spacing:.08em;font-size:.78rem;color:#c5d5ef;margin-bottom:1.7rem}.brand span{background:var(--lime);padding:4px 8px;color:#14251e;margin-right:8px}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px}.hero p{color:#c4d2e7;max-width:800px;margin-bottom:0}.hero-status{flex:0 0 165px;border-left:2px solid var(--lime);padding-left:14px;color:#d4e0ee;font-size:.85rem}.hero-status strong{color:var(--lime);font-size:1.2rem;display:block}.nav{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:8px max(16px,calc((100vw - 1400px)/2));overflow-x:auto;white-space:nowrap}.nav a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.9rem;padding:8px 12px}.nav a:hover{background:#edf3ff;color:var(--blue)}main{max-width:1460px;margin:auto;padding:25px 30px 55px}section{scroll-margin-top:70px;margin-bottom:30px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 14px}.intro p{max-width:870px;color:var(--muted);margin:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0;box-shadow:0 2px 6px #273d5910}.lab{display:grid;grid-template-columns:310px minmax(0,1fr);gap:14px;align-items:start}.controls{display:grid;gap:12px}.group{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin:0;min-width:0}.group legend{font-weight:750;font-size:.87rem;margin-bottom:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:.82rem;font-weight:650;color:var(--muted)}input,select,textarea,button{font:inherit}input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;padding:7px 8px;border:1px solid #bdcbe0;border-radius:4px;background:white;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--blue)}textarea{min-height:90px;resize:vertical}button{border:1px solid #b9c9dd;border-radius:4px;padding:8px 10px;background:#fff;font-weight:650;color:var(--ink);cursor:pointer}button:hover{background:#eef3fd;border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #6fa7fa;outline-offset:2px}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.primary:hover{background:#1947aa}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:7px}.actions button{flex:1}.subtle{font-size:.8rem;color:var(--muted);margin:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}.metric{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}.metric small{display:block;font-size:.75rem;color:var(--muted);font-weight:650}.metric strong{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric span{display:block;font-size:.73rem;color:var(--muted)}.visuals{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.visuals .card{padding:14px}.network canvas,.visuals canvas{width:100%;display:block;border:1px solid var(--line);border-radius:5px;background:#f8fafd}.network canvas{height:310px}.visuals canvas{height:290px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:.76rem;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:99px;background:var(--blue);margin-right:5px}.dot.red{background:var(--red)}.dot.teal{background:var(--teal)}.dot.gray{background:#98a1ac}.sample{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.sample strong{font-size:1.2rem}.sample span{font-variant-numeric:tabular-nums}.out{background:#f2f6ff;padding:10px;border-radius:5px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8eff9;font-weight:750;color:#234669}tbody tr:nth-child(even){background:#f8fafd}td.num{text-align:right;font-variant-numeric:tabular-nums}.weighttable{max-height:240px;overflow:auto;margin-top:8px}.weighttable td,.weighttable th{padding:4px 8px}.note{border-left:3px solid var(--teal);background:#e9f6f2;color:#234c48;padding:10px 13px;font-size:.88rem;margin-top:10px}.warn{border-color:#b77a18;background:#fff2db;color:#624610}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.steps{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}.step{border-top:3px solid var(--blue);background:#f7f9fd;padding:12px}.step small{font-weight:700;color:var(--blue)}.formula{font: .85rem/1.5 Consolas,monospace;background:#eff3f9;padding:9px 11px;border-radius:4px;overflow-wrap:anywhere}.pill{display:inline-block;background:#e6f4f1;color:#075b50;font-weight:700;font-size:.73rem;padding:3px 8px;border-radius:4px}.num{font-variant-numeric:tabular-nums}.footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.83rem}details{background:#fff;border:1px solid var(--line);border-radius:5px;padding:11px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0}.status{font-size:.8rem;color:var(--muted);margin:10px 0 0}.tight{margin-bottom:0}#discussion .card{padding:19px}#lab .card h3{margin-bottom:7px}.test-box{margin-top:13px}.test-box .row{justify-content:flex-start}.test-box button{flex-shrink:0}@media(max-width:1100px){.lab{grid-template-columns:260px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.visuals{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}@media(max-width:760px){.hero{align-items:flex-start;flex-direction:column}.hero-status{flex:auto}.lab,.grid2,.grid3,.steps,.sample{grid-template-columns:1fr}.top-inner,main{padding:20px 14px}.intro{flex-direction:column;align-items:flex-start}.visuals canvas{height:250px}.network canvas{height:270px}.metrics{grid-template-columns:1fr 1fr}.nav{padding:7px}}@media print{body{background:white;font-size:10pt}.nav,button,input,select,.controls,.no-print{display:none!important}.lab,.grid2,.grid3,.visuals{display:block}.card{margin-bottom:10px;box-shadow:none;break-inside:avoid}.top{background:white;color:var(--ink)}.hero p,.hero-status,.brand{color:var(--ink)}main{padding:0}.metrics{grid-template-columns:repeat(4,1fr)}.tablewrap{overflow:visible}.visuals canvas{max-width:100%;height:auto}.weighttable{max-height:none;overflow:visible}}
+</style></head><body><header class="top"><div class="top-inner"><div class="brand"><span>KI</span> WBS · DATENLABOR / DEEP LEARNING</div><div class="hero"><div><h1>Wie lernt ein neuronales Netz?</h1><p>Trainiere ein kleines Netz im Browser. Verfolge Eingaben, Gewichte, Ausgaben und Fehler live – und prüfe, ob mehr Komplexität wirklich bessere Ergebnisse liefert.</p></div><div class="hero-status"><strong>100 % lokal</strong> Synthetische Daten · keine KI-API · keine zusätzlichen Hostingkosten</div></div></div></header><nav class="nav" aria-label="Kapitel"><a href="#lab">Trainingslabor</a><a href="#experiments">Experimente</a><a href="#discussion">Grundlagen</a><a href="#usecase">Unser Use Case</a><a href="#sources">Quellen</a></nav><main>
+<section id="lab"><div class="intro"><div><h2>Interaktives Trainingslabor</h2><p>Binäre Klassifikation mit zwei normierten Messwerten. Das künstliche Ziel ist 1, wenn x₁² + x₂² &gt; 0,60, sonst 0. Optionales Labelrauschen simuliert falsche Labels.</p></div><span class="pill">Reproduzierbares Experiment</span></div><div class="lab"><aside class="card controls"><h3>Modell &amp; Training</h3><fieldset class="group"><legend>Voreinstellungen</legend><label>Experiment auswählen<select id="preset"><option value="2">Zwei versteckte Schichten</option><option value="0">Lineares Netz</option><option value="1">Kompaktes Netz</option><option value="3">Tief / wenig Daten</option><option value="4">Regularisiertes Netz</option></select></label><button id="applyPreset" style="width:100%;margin-top:7px">Voreinstellung laden</button></fieldset><fieldset class="group"><legend>Architektur</legend><div class="fields"><label>Hidden Layers<select id="layers"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label><label>Neuronen / Schicht<input id="width" type="number" min="2" max="12" step="1" value="6"></label><label>Hidden-Aktivierung<select id="activation"><option value="tanh">tanh</option><option value="relu">ReLU</option></select></label><label>Lernrate<input id="lr" type="number" min="0.005" max="0.5" step="0.005" value="0.1"></label></div></fieldset><fieldset class="group"><legend>Daten</legend><div class="fields"><label>Trainingspunkte<input id="n" type="number" min="16" max="400" step="1" value="160"></label><label>Labelrauschen (%)<input id="noise" type="number" min="0" max="40" value="3"></label><label>Seed<input id="seed" type="number" min="1" max="99999" value="42"></label></div><p class="subtle">120 Validierungs- und 240 unabhängige Testpunkte, gleiche Erzeugungsregel.</p></fieldset><fieldset class="group"><legend>Regularisierung</legend><div class="fields"><label>Dropout (%)<input id="dropout" type="number" min="0" max="60" value="0"></label><label>Gewichtsstrafe<select id="reg"><option value="none">Keine</option><option value="l1">L1</option><option value="l2">L2</option></select></label><label>Lambda λ<input id="lambda" type="number" min="0" max="1" step="0.01" value="0.04"></label></div><label style="margin-top:7px"><input type="checkbox" id="early"> Early Stopping (20 Epochen Geduld)</label></fieldset><button class="primary" id="reset">Modell neu initialisieren / Einstellungen anwenden</button><div class="actions"><button id="one">+1 Epoche</button><button id="many">+25</button><button class="primary" id="run">Trainieren</button></div><p class="subtle">Eine Epoche = ein Durchlauf durch alle Trainingspunkte; Mini-Batches à 16. Änderungen der Einstellungen gelten erst nach Neuinitialisierung.</p><div id="status" class="status" aria-live="polite"></div></aside><div><div class="metrics"><div class="metric"><small>Epoche</small><strong id="epoch">0</strong><span id="params">Parameter</span></div><div class="metric"><small>Trainingsgenauigkeit</small><strong id="trainAcc">—</strong><span id="trainLoss">Loss —</span></div><div class="metric"><small>Validierungsgenauigkeit</small><strong id="valAcc">—</strong><span id="valLoss">Loss —</span></div><div class="metric"><small>Train − Validierung</small><strong id="gap">—</strong><span>Prozentpunkte · Indiz</span></div></div><div class="card network"><div class="row"><h3>Vorwärtsdurchlauf &amp; Modellgewichte</h3><span class="subtle" id="architecture"></span></div><canvas id="network" aria-label="Neuronales Netz mit Eingaben, versteckten Schichten, Gewichten und Ausgabe" role="img"></canvas><div class="legend"><span><i class="dot"></i>positiv</span><span><i class="dot red"></i>negativ</span><span>Dicke = |Gewicht| · Werte in Neuronen = Aktivierungen</span></div><div class="sample"><label>Eingabe x₁ <span id="x1v"></span><input id="x1" type="range" min="-1" max="1" step=".05" value="0.7"></label><label>Eingabe x₂ <span id="x2v"></span><input id="x2" type="range" min="-1" max="1" step=".05" value="0.6"></label><div class="out"><div>Modellausgabe p: <strong id="prob">—</strong></div><div>Erwartet: <b id="expected">—</b> · Vorhersage: <b id="predicted">—</b></div><div>Abweichung |p−y|: <b id="absError">—</b><br>Cross-Entropy: <b id="exampleLoss">—</b></div></div></div><details><summary>Gewichte und Änderungen der letzten Epoche</summary><label>Verbindungsschicht <select id="weightLayer"></select></label><div class="weighttable tablewrap"><table><thead><tr><th>Von → zu</th><th>Gewicht w</th><th>Δw (letzte Epoche)</th></tr></thead><tbody id="weightRows"></tbody></table></div><p class="subtle">Δw zeigt die Summe der tatsächlichen Updates aller Mini-Batches der letzten Epoche, nicht den Gradienten des ausgewählten Beispiels.</p></details></div><div class="visuals"><div class="card"><h3>Lernkurve: Cross-Entropy-Loss</h3><canvas id="curves" role="img" aria-label="Trainings- und Validierungsverlust pro Epoche"></canvas><div class="legend"><span><i class="dot"></i>Training</span><span><i class="dot teal"></i>Validierung</span></div><p class="subtle" id="curveHint">Starte das Training und beobachte den Verlauf.</p></div><div class="card"><h3>Entscheidungsfläche</h3><canvas id="map" role="img" aria-label="Entscheidungsfläche des Netzes und Trainingspunkte"></canvas><div class="legend"><span><i class="dot"></i>Klasse 0</span><span><i class="dot red"></i>Klasse 1</span><span>Hintergrund = Modellwahrscheinlichkeit</span></div><p class="subtle">Gezeigt werden Trainingspunkte; gestrichelter Kreis = wahre synthetische Grenze, Kreuz = aktuelle Eingabe.</p></div></div><div class="card test-box"><div class="row"><button id="test">Testset final auswerten</button><span id="testResult" aria-live="polite" class="subtle">Testset bleibt bis zum Klick unangetastet.</span></div><div class="note" id="diagnosis">Trainiere und vergleiche Training und Validierung. Eine einzelne Kennzahl beweist noch kein Overfitting.</div></div></div></div></section>
+<section id="experiments"><div class="intro"><div><h2>Experimente &amp; dokumentierte Ergebnisse</h2><p>Die fünf Referenzläufe wurden mit dem in dieser Seite enthaltenen Netz, Seed 42 und unabhängigen Testpunkten numerisch berechnet. Die Eingaben sind reproduzierbar; keine echten Unternehmensdaten.</p></div></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Versuch</th><th>Architektur</th><th>Trainingsdaten</th><th>Epochen</th><th>Parameter</th><th>Train</th><th>Validierung</th><th>Test</th><th>Val.-Loss</th></tr></thead><tbody id="referenceRows"></tbody></table></div><div class="note" id="referenceInsight"></div><p class="subtle" style="margin-top:8px">Vergleiche 1–3 bei identischem Datensatz; 4–5 bei identischem kleinem Datensatz (32 Punkte, 15 % Labelrauschen). Tests dienen hier didaktisch dem Vergleich festgelegter Konfigurationen. Im echten Projekt das gesperrte Testset erst nach Modellwahl auswerten.</p></div><div class="grid2" style="margin-top:12px"><div class="card"><h3>Leitfragen beantworten</h3><ol><li>Wie ändern sich Loss und Genauigkeit beim Training?</li><li>Vergleiche lineares, kompaktes und tieferes Netz. Welche Leistung rechtfertigt mehr Parameter?</li><li>Vergleiche Train- und Validierungsloss. Wo vermutest du Overfitting oder Underfitting?</li><li>Teste Dropout, L1/L2 und Early Stopping isoliert. Was gewinnt oder verliert das Modell?</li></ol><label>Eigene Beobachtung<textarea id="notes" placeholder="Konfiguration, Verlauf, Ergebnis, Interpretation …"></textarea></label><div class="actions no-print"><button id="log">Aktuellen Lauf protokollieren</button><button id="export">Protokoll als Markdown</button><button id="csv">Lernkurve als CSV</button></div></div><div class="card"><h3>Dein Versuchsprotokoll</h3><div id="logList" class="subtle">Noch kein eigener Lauf protokolliert.</div><p class="subtle">Protokolle sind im Browser lokal; exportiere sie vor dem Schließen als Sicherung. Ein Testwert wird nur übernommen, wenn du den Test ausdrücklich ausgewertet hast.</p></div></div></section>
+<section id="discussion"><h2>Grundlagen: Aufbau &amp; Lernprozess</h2><div class="grid3"><div class="card"><h3>Input Layer</h3><p>Nimmt Messwerte auf, etwa normierte Abweichungen x₁ und x₂. Die Eingabeschicht enthält in diesem Netz keine trainierbaren Gewichte.</p></div><div class="card"><h3>Hidden Layers</h3><p>Verknüpfen die Eingaben, wenden Gewichte und Aktivierungen an und bilden nichtlineare Merkmale. Jede Verbindung besitzt ein Gewicht, jedes Hidden-Neuron einen Bias.</p></div><div class="card"><h3>Output Layer</h3><p>Ein Sigmoid-Neuron gibt p zwischen 0 und 1 aus. Im Lernmodell gilt p ≥ 0,5 als Klasse 1; echte Risikogrenzen werden anhand von Fehlerkosten festgelegt.</p></div></div><div class="card" style="margin-top:12px"><h3>Ein Trainingszyklus</h3><div class="steps"><div class="step"><small>01 · Forward Propagation</small><p>Gewichtete Summen und Bias berechnen, aktivieren, Ergebnis p bestimmen.</p><div class="formula">z = Σ wᵢxᵢ + b<br>a = f(z)</div></div><div class="step"><small>02 · Loss Function</small><p>Berechnet den Fehler zur erwarteten Klasse y. Falsche, sehr sichere Vorhersagen werden stark bestraft.</p><div class="formula">L = −[y ln p + (1−y) ln(1−p)]</div></div><div class="step"><small>03 · Backpropagation</small><p>Kettenregel: berechnet die Ableitung des Loss für jeden Bias und jedes Gewicht, von hinten nach vorn.</p><div class="formula">g = ∂L/∂w</div></div><div class="step"><small>04 · Gradient Descent</small><p>Mini-Batch-Gradienten verändern die Parameter in Richtung niedrigerem Loss.</p><div class="formula">w ← w − η · g</div></div></div><p><b>Aktivierungen:</b> tanh (−1 bis +1) oder ReLU (max(0,z)) in den Hidden Layers, Sigmoid im Output. Ohne nichtlineare Hidden-Aktivierungen können gestapelte lineare Schichten keine komplexe nichtlineare Grenze lernen. Die Lernrate η bestimmt die Schrittgröße; zu groß kann instabil sein, zu klein langsam.</p></div><div class="grid2" style="margin-top:12px"><div class="card"><h3>Deep Learning &amp; Modellarchitektur</h3><p>Ein flaches Netz hat wenige verborgene Schichten; ein tiefes Netz mehrere. Schichten können hierarchische Merkmale lernen. Mehr Parameter erhöhen die Darstellungsfähigkeit, aber auch Datenbedarf, Rechenaufwand und Überanpassungsrisiko. Architektur und Datentyp müssen zusammenpassen.</p><p><b>Typische Anwendungen:</b> CNN für Bilder und Oberflächen, sequenzbasierte bzw. Attention-Modelle für Text/Zeitreihen, dichte Netze für tabellarische Daten. Bei kleinen tabellarischen Datensätzen sind klassische Modelle häufig geeignete Vergleichsbaselines.</p></div><div class="card"><h3>Overfitting, Underfitting und Generalisierung</h3><p><b>Underfitting:</b> Training und Validierung sind schwach; das Modell kann das Muster nicht erfassen oder wurde zu wenig trainiert. <b>Overfitting:</b> Trainingsleistung wird gut, Validierungsleistung stagniert oder fällt (Loss steigt). Das Modell hat Details oder Rauschen gelernt statt übertragbarer Muster.</p><p><b>Generalisierung:</b> Leistung an neuen, repräsentativen Daten. Training passt Gewichte an, Validierung dient Auswahl/Tuning, das abschließende Testset bleibt unabhängig. Eine Lücke ist ein Indiz, kein Beweis; Datenverschiebung und Stichprobengröße berücksichtigen.</p></div></div><div class="card" style="margin-top:12px"><h3>Regularisierungsstrategien</h3><div class="tablewrap"><table><thead><tr><th>Methode</th><th>Prinzip</th><th>Grenzen</th></tr></thead><tbody><tr><td>Dropout</td><td>Während des Trainings werden zufällig Hidden-Aktivierungen deaktiviert (im Labor mit inverser Skalierung). Bei Vorhersagen ist Dropout aus.</td><td>Zu hoher Anteil hemmt Lernen.</td></tr><tr><td>Early Stopping</td><td>Beobachtet Validierungsloss, stoppt nach 20 Epochen ohne ausreichende Verbesserung und lädt beste Gewichte.</td><td>Geduld und Lernrate müssen passen; Validierungsset erforderlich.</td></tr><tr><td>L1</td><td>Strafe λ · Mittelwert(|w|); begünstigt kleine bzw. sparse Gewichte.</td><td>Zu große Strafe verursacht Underfitting.</td></tr><tr><td>L2</td><td>Strafe λ · Mittelwert(w²); begrenzt große Gewichte, glättet das Modell.</td><td>λ per Validierung wählen.</td></tr><tr><td>Weitere</td><td>Weniger Schichten/Neuronen, mehr repräsentative Trainingsdaten, bessere Labels, Datenaugmentation bei geeigneten Datentypen.</td><td>Testdaten nie zum Tuning verwenden.</td></tr></tbody></table></div><p class="subtle">Das Labor zeigt den reinen Cross-Entropy-Loss der Daten, ohne Gewichtsstrafe, damit Läufe vergleichbar bleiben.</p></div><div class="card" style="margin-top:12px"><h3>Frameworks für Deep Learning</h3><div class="tablewrap"><table><thead><tr><th>Framework</th><th>Bedienbarkeit</th><th>Flexibilität / Einsatz</th></tr></thead><tbody><tr><td>TensorFlow</td><td>Umfangreiches Ökosystem, häufig mit Keras als höherer API</td><td>Training, Modelloptimierung, Deployment auf verschiedenen Geräten.</td></tr><tr><td>Keras</td><td>Übersichtliche High-Level-API: Modell, compile, fit</td><td>Keras 3 unterstützt TensorFlow-, PyTorch- und JAX-Backends; rasche Prototypen und flexible Erweiterung.</td></tr><tr><td>PyTorch</td><td>Python-naher, expliziter Trainingsablauf</td><td>Forschung und Produktion; Autograd, eigene Schichten und Trainingsschleifen.</td></tr></tbody></table></div><p class="subtle">Das Lernlabor verwendet bewusst reines JavaScript, um den Algorithmus sichtbar zu machen. Für ein echtes Projekt eignen sich Keras oder PyTorch und eine versionsfixierte Umgebung.</p></div></section>
+<section id="usecase"><h2>Übertragung auf unseren Use Case: Rohstoff- und Wareneingangsprüfung</h2><div class="note">Arbeitsannahme: Ein frühes Warnsignal priorisiert Prüfungen für Rohstoffchargen. Das Ergebnis ist eine Entscheidungshilfe, keine automatische Freigabe und keine Aussage über Lebensmittelsicherheit. Eine tatsächliche Validierung braucht reale, freigegebene und fachlich gelabelte Daten.</div><div class="grid2" style="margin-top:12px"><div class="card"><h3>Was wäre der Modellinput?</h3><p>Standardisierte Messwerte aus Wareneingang und CoA (z. B. Abweichung von vereinbarten Spezifikationen), Verfahren, Rohstoffgruppe, Lieferantenhistorie und fehlende Werte. Keine pauschale Gleichsetzung von Datenlücken mit Verstößen. Grenzwerte bleiben deterministische Fachregeln.</p><h3>Was wäre das Modellziel?</h3><p>Binär „Nachprüfung priorisieren / keine zusätzliche Warnung“. Labels aus dokumentierten fachlichen Prüfentscheidungen. Die Verteilung muss unterschiedliche Rohstoffe, Lieferanten, Chargen und Zeiträume abdecken.</p></div><div class="card"><h3>Wann wäre ein neuronales Netz sinnvoll?</h3><p>Wenn ausreichend repräsentative Daten vorliegen und Wechselwirkungen zwischen Prozess- und Analysedaten mit einfachen Methoden nicht hinreichend erfassbar sind. Für Messwerttabellen zuerst logistische Regression, Entscheidungsbaum und Random Forest als Baseline. Bilder oder komplexe Signalfolgen könnten spezifische Deep-Learning-Architekturen rechtfertigen.</p><h3>Wie wird es geprüft?</h3><p>Train/Validierung/Test strikt nach Lieferant, Charge oder Zeit trennen, Datenaufbereitung nur aus Training lernen. Recall für relevante Risikofälle, Precision, F1 sowie Fehlalarme, Fehlfreigaben, Kalibrierung und nachvollziehbare Begründungen vergleichen.</p></div></div><div class="card" style="margin-top:12px"><h3>Entscheidungsmatrix für Robert, Carl und Holger</h3><div class="tablewrap"><table><thead><tr><th>Anforderung</th><th>Konkrete Prüfung</th><th>Vorgehen</th></tr></thead><tbody><tr><td>Nutzen</td><td>Verpasst das Modell weniger relevante Auffälligkeiten als eine einfache Regel?</td><td>Vergleich bei vorab festgelegten Grenzwerten und Metriken</td></tr><tr><td>Datenqualität</td><td>Sind Messwerte, Einheiten, Chargen und Labels nachvollziehbar?</td><td>Fachliche Prüfung und repräsentative Stichprobe</td></tr><tr><td>Sicherheit</td><td>Bleiben sicherheitsrelevante Grenzwerte verbindlich?</td><td>Regelwerk + menschliche Kontrolle; kein autonomes Freigeben</td></tr><tr><td>Generalisierung</td><td>Funktioniert das Modell bei unbekannten Lieferanten/Chargen?</td><td>Unabhängiger, gruppierter oder zeitlicher Test</td></tr><tr><td>Ressourcen</td><td>Ist der Mehrwert den Aufwand und die Kosten wert?</td><td>Einfachstes Modell mit ausreichend Leistung bevorzugen</td></tr></tbody></table></div><p class="note"><b>Empfehlung:</b> Hybridansatz: überprüfbare Fachregeln als Kern, ML als ergänzendes Warnsystem. Ein neuronales Netz wird erst gewählt, wenn es bei identischen Testbedingungen einen messbaren Vorteil gegenüber Baselines nachweist. Das Unterrichtsnetz beweist nur die Lernmechanik.</p></div></section>
+<section id="sources" class="footer"><h2>Quellen &amp; Weiterlernen</h2><ul><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting?hl=de">Google Machine Learning Crash Course – Datensätze, Generalisierung und Overfitting</a></li><li><a href="https://keras.io/getting_started/about/">Keras 3 – Architektur und unterstützte Backends</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html">PyTorch – Lernpfad, Autograd und Optimierung</a></li><li><a href="https://www.tensorflow.org/guide/keras">TensorFlow – Einführung in Keras</a></li></ul><p>Stand 18.12.2026 · WBS Lernprojekt. Keine echten Produkt-, Unternehmens- oder Zugangsdaten. Alle Berechnungen bleiben auf dem Gerät. Externe Links nur zur Vertiefung.</p><button class="no-print" onclick="window.print()">Drucken / als PDF speichern</button></section></main><script>const NN=(()=>{'use strict';
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+const sigmoid=z=>1/(1+Math.exp(-Math.max(-50,Math.min(50,z))));
+const target=(x,y)=>+(x*x+y*y>0.60);
+const shuffle=(xs,r)=>{for(let i=xs.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs};
+function dataset(seed,n,noise){const r=rng(seed);const make=(count)=>Array.from({length:count},()=>{let x=[2*r()-1,2*r()-1];let truth=target(...x);return{x,y:r()<noise?1-truth:truth,truth}});return{train:make(n),validation:make(120),test:make(240)}}
+function create(c){const r=rng(c.seed+917),dims=[2,...Array(c.layers).fill(c.width),1];return{config:{...c},dims,W:dims.slice(1).map((out,l)=>Array.from({length:out},()=>Array.from({length:dims[l]},()=> (r()*2-1)*Math.sqrt(6/(dims[l]+out))))),b:dims.slice(1).map(out=>Array(out).fill(0)),epoch:0,r:rng(c.seed+2027)}}
+function cloneWeights(m){return{W:m.W.map(l=>l.map(row=>row.slice())),b:m.b.map(l=>l.slice())}}
+function restore(m,s){m.W=s.W.map(l=>l.map(row=>row.slice()));m.b=s.b.map(l=>l.slice())}
+function act(z,a){return a==='relu'?Math.max(0,z):Math.tanh(z)}
+function deriv(z,a){return a==='relu'?+(z>0):1-Math.tanh(z)**2}
+function forward(m,x,training=false){const A=[x.slice()],Z=[],M=[];for(let l=0;l<m.W.length;l++){let last=l===m.W.length-1;let z=m.W[l].map((row,j)=>row.reduce((sum,w,k)=>sum+w*A[l][k],m.b[l][j]));let mask=z.map(()=>training&&!last&&m.config.dropout>0?(m.r()<m.config.dropout?0:1/(1-m.config.dropout)):1);let a=z.map((v,j)=>(last?sigmoid(v):act(v,m.config.activation))*mask[j]);Z.push(z);M.push(mask);A.push(a)}return{A,Z,M,p:A[A.length-1][0]}}
+const loss=(p,y)=>-(y*Math.log(Math.max(p,1e-12))+(1-y)*Math.log(Math.max(1-p,1e-12)));
+function gradients(m,examples){let gW=m.W.map(l=>l.map(row=>row.map(()=>0))),gb=m.b.map(l=>l.map(()=>0));for(let e of examples){const f=forward(m,e.x,true);let D=[f.p-e.y];for(let l=m.W.length-1;l>=0;l--){for(let j=0;j<D.length;j++){gb[l][j]+=D[j];for(let k=0;k<m.dims[l];k++)gW[l][j][k]+=D[j]*f.A[l][k]}if(l>0){D=Array.from({length:m.dims[l]},(_,k)=>m.W[l].reduce((s,row,j)=>s+row[k]*D[j],0)*deriv(f.Z[l-1][k],m.config.activation)*f.M[l-1][k])}}}let n=examples.length,count=m.W.flat(2).length;for(let l=0;l<gW.length;l++){for(let j=0;j<gW[l].length;j++){gb[l][j]/=n;for(let k=0;k<gW[l][j].length;k++){let w=m.W[l][j][k];gW[l][j][k]=gW[l][j][k]/n+(m.config.reg==='l1'?m.config.lambda*Math.sign(w)/count:m.config.reg==='l2'?2*m.config.lambda*w/count:0)}}}return{gW,gb}}
+function epoch(m,data){const before=cloneWeights(m);const samples=shuffle(data.slice(),m.r);for(let start=0;start<samples.length;start+=16){let {gW,gb}=gradients(m,samples.slice(start,start+16));for(let l=0;l<m.W.length;l++)for(let j=0;j<m.W[l].length;j++){m.b[l][j]-=m.config.lr*gb[l][j];for(let k=0;k<m.W[l][j].length;k++)m.W[l][j][k]-=m.config.lr*gW[l][j][k]}}m.epoch++;return{W:m.W.map((l,i)=>l.map((row,j)=>row.map((w,k)=>w-before.W[i][j][k]))),b:m.b.map((l,i)=>l.map((v,j)=>v-before.b[i][j]))}}
+function metrics(m,data){let sum=0,correct=0,tp=0,tn=0,fp=0,fn=0;for(let e of data){let p=forward(m,e.x).p;sum+=loss(p,e.y);let pr=+(p>=.5);correct+=+(pr===e.y);if(pr&&e.y)tp++;else if(!pr&&!e.y)tn++;else if(pr)fp++;else fn++}return{loss:sum/data.length,accuracy:correct/data.length,recall:tp/(tp+fn||1),tp,tn,fp,fn}}
+function params(m){return m.W.flat(2).length+m.b.flat().length}
+function fit(config,epochs){let d=dataset(config.seed,config.n,config.noise),m=create(config),hist=[],best=null,stale=0,stopped=false;for(let i=0;i<epochs;i++){epoch(m,d.train);let tr=metrics(m,d.train),va=metrics(m,d.validation);hist.push({epoch:m.epoch,train:tr,val:va});if(!best||va.loss<best.loss-0.0005){best={loss:va.loss,epoch:m.epoch,weights:cloneWeights(m)};stale=0}else stale++;if(config.early&&stale>=20){restore(m,best.weights);stopped=true;break}}if(config.early&&best)restore(m,best.weights);return{epoch:m.epoch,bestEpoch:best?.epoch??0,stopped,params:params(m),train:metrics(m,d.train),val:metrics(m,d.validation),test:metrics(m,d.test),history:hist}}
+return{rng,dataset,create,cloneWeights,restore,forward,loss,gradients,epoch,metrics,fit,params,target};})();
+if(typeof module!=='undefined')module.exports=NN;
+</script><script>const REFERENCE = [
+  {
+    "name": "Linear (0 Hidden)",
+    "config": {
+      "seed": 42,
+      "n": 160,
+      "noise": 0.03,
+      "layers": 0,
+      "width": 6,
+      "lr": 0.1,
+      "activation": "tanh",
+      "dropout": 0,
+      "reg": "none",
+      "lambda": 0,
+      "early": false
+    },
+    "epochs": 250,
+    "epoch": 250,
+    "bestEpoch": 15,
+    "stopped": false,
+    "params": 3,
+    "train": {
+      "loss": 0.6832553978312771,
+      "accuracy": 0.65625,
+      "recall": 0.22535211267605634,
+      "tp": 16,
+      "tn": 89,
+      "fp": 0,
+      "fn": 55
+    },
+    "val": {
+      "loss": 0.7225580788288152,
+      "accuracy": 0.5416666666666666,
+      "recall": 0.1791044776119403,
+      "tp": 12,
+      "tn": 53,
+      "fp": 0,
+      "fn": 55
+    },
+    "test": {
+      "loss": 0.7221718410219324,
+      "accuracy": 0.5458333333333333,
+      "recall": 0.16793893129770993,
+      "tp": 22,
+      "tn": 109,
+      "fp": 0,
+      "fn": 109
+    }
+  },
+  {
+    "name": "Kompaktes Netz",
+    "config": {
+      "seed": 42,
+      "n": 160,
+      "noise": 0.03,
+      "layers": 1,
+      "width": 6,
+      "lr": 0.1,
+      "activation": "tanh",
+      "dropout": 0,
+      "reg": "none",
+      "lambda": 0,
+      "early": false
+    },
+    "epochs": 250,
+    "epoch": 250,
+    "bestEpoch": 221,
+    "stopped": false,
+    "params": 25,
+    "train": {
+      "loss": 0.2613688640693426,
+      "accuracy": 0.9125,
+      "recall": 0.8873239436619719,
+      "tp": 63,
+      "tn": 83,
+      "fp": 6,
+      "fn": 8
+    },
+    "val": {
+      "loss": 0.3381817759886028,
+      "accuracy": 0.8666666666666667,
+      "recall": 0.835820895522388,
+      "tp": 56,
+      "tn": 48,
+      "fp": 5,
+      "fn": 11
+    },
+    "test": {
+      "loss": 0.30150233071543614,
+      "accuracy": 0.8708333333333333,
+      "recall": 0.9083969465648855,
+      "tp": 119,
+      "tn": 90,
+      "fp": 19,
+      "fn": 12
+    }
+  },
+  {
+    "name": "Zwei Hidden Layers",
+    "config": {
+      "seed": 42,
+      "n": 160,
+      "noise": 0.03,
+      "layers": 2,
+      "width": 6,
+      "lr": 0.1,
+      "activation": "tanh",
+      "dropout": 0,
+      "reg": "none",
+      "lambda": 0,
+      "early": false
+    },
+    "epochs": 250,
+    "epoch": 250,
+    "bestEpoch": 117,
+    "stopped": false,
+    "params": 67,
+    "train": {
+      "loss": 0.13375739224217212,
+      "accuracy": 0.9625,
+      "recall": 0.971830985915493,
+      "tp": 69,
+      "tn": 85,
+      "fp": 4,
+      "fn": 2
+    },
+    "val": {
+      "loss": 0.3049916787043231,
+      "accuracy": 0.9,
+      "recall": 0.8805970149253731,
+      "tp": 59,
+      "tn": 49,
+      "fp": 4,
+      "fn": 8
+    },
+    "test": {
+      "loss": 0.24921249117228453,
+      "accuracy": 0.9,
+      "recall": 0.9312977099236641,
+      "tp": 122,
+      "tn": 94,
+      "fp": 15,
+      "fn": 9
+    }
+  },
+  {
+    "name": "Tief, wenig Daten",
+    "config": {
+      "seed": 42,
+      "n": 32,
+      "noise": 0.15,
+      "layers": 3,
+      "width": 12,
+      "lr": 0.12,
+      "activation": "tanh",
+      "dropout": 0,
+      "reg": "none",
+      "lambda": 0,
+      "early": false
+    },
+    "epochs": 450,
+    "epoch": 450,
+    "bestEpoch": 141,
+    "stopped": false,
+    "params": 361,
+    "train": {
+      "loss": 0.25215812161661083,
+      "accuracy": 0.84375,
+      "recall": 0.6923076923076923,
+      "tp": 9,
+      "tn": 18,
+      "fp": 1,
+      "fn": 4
+    },
+    "val": {
+      "loss": 0.7438364313209945,
+      "accuracy": 0.7,
+      "recall": 0.7058823529411765,
+      "tp": 36,
+      "tn": 48,
+      "fp": 21,
+      "fn": 15
+    },
+    "test": {
+      "loss": 0.8190129211843141,
+      "accuracy": 0.6916666666666667,
+      "recall": 0.6412213740458015,
+      "tp": 84,
+      "tn": 82,
+      "fp": 27,
+      "fn": 47
+    }
+  },
+  {
+    "name": "Reguliert, wenig Daten",
+    "config": {
+      "seed": 42,
+      "n": 32,
+      "noise": 0.15,
+      "layers": 3,
+      "width": 12,
+      "lr": 0.12,
+      "activation": "tanh",
+      "dropout": 0.05,
+      "reg": "l2",
+      "lambda": 0.04,
+      "early": false
+    },
+    "epochs": 450,
+    "epoch": 450,
+    "bestEpoch": 190,
+    "stopped": false,
+    "params": 361,
+    "train": {
+      "loss": 0.29485230720073585,
+      "accuracy": 0.84375,
+      "recall": 0.7692307692307693,
+      "tp": 10,
+      "tn": 17,
+      "fp": 2,
+      "fn": 3
+    },
+    "val": {
+      "loss": 0.6584023141040735,
+      "accuracy": 0.7083333333333334,
+      "recall": 0.6470588235294118,
+      "tp": 33,
+      "tn": 52,
+      "fp": 17,
+      "fn": 18
+    },
+    "test": {
+      "loss": 0.6929515926794363,
+      "accuracy": 0.7,
+      "recall": 0.6412213740458015,
+      "tp": 84,
+      "tn": 84,
+      "fp": 25,
+      "fn": 47
+    }
+  }
+];</script><script>(()=>{'use strict';const $=id=>document.getElementById(id);const fmt=x=>Number(x).toFixed(3);const pct=x=>(100*x).toFixed(1)+' %';const clamp=(x,a,b,d)=>Number.isFinite(+x)?Math.max(a,Math.min(b,+x)):d;let model,data,history=[],lastDelta=null,testMetrics=null,best=null,stale=0,running=false,stopReason='',logs=[];try{logs=JSON.parse(localStorage.getItem('wbs-deep-learning-log-v1')||'[]');if(!Array.isArray(logs))logs=[]}catch{};
+function conf(){return{layers:Math.round(clamp($('layers').value,0,3,2)),width:Math.round(clamp($('width').value,2,12,6)),lr:clamp($('lr').value,.005,.5,.1),activation:$('activation').value,n:Math.round(clamp($('n').value,16,400,160)),noise:clamp($('noise').value,0,40,3)/100,seed:Math.round(clamp($('seed').value,1,99999,42)),dropout:clamp($('dropout').value,0,60,0)/100,reg:$('reg').value,lambda:clamp($('lambda').value,0,1,.04),early:$('early').checked}};
+function setFields(c){for(const k of ['layers','width','lr','activation','n','seed','reg','lambda'])$(k).value=c[k];$('noise').value=c.noise*100;$('dropout').value=c.dropout*100;$('early').checked=c.early}
+function snapshot(){return{epoch:model.epoch,train:NN.metrics(model,data.train),val:NN.metrics(model,data.validation)}}
+function pause(){running=false;$('run').textContent='Trainieren'}
+function reset(){pause();let c=conf();setFields(c);data=NN.dataset(c.seed,c.n,c.noise);model=NN.create(c);history=[snapshot()];lastDelta=null;best=null;stale=0;testMetrics=null;stopReason='';$('weightLayer').replaceChildren();model.W.forEach((_,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i===0?'Input':`Hidden ${i}`)+' → '+(i===model.W.length-1?'Output':`Hidden ${i+1}`);$('weightLayer').append(o)});$('status').textContent='Neu initialisiert · Seed '+c.seed;render()}
+function trainOne(){if(stopReason){pause();return false}lastDelta=NN.epoch(model,data.train);let s=snapshot();if(!Number.isFinite(s.train.loss)||!Number.isFinite(s.val.loss)){stopReason='Numerischer Fehler – Lernrate reduzieren.';pause();return false}history.push(s);testMetrics=null;if(!best||s.val.loss<best.loss-.0005){best={loss:s.val.loss,epoch:model.epoch,weights:NN.cloneWeights(model)};stale=0}else stale++;if(model.config.early&&stale>=20){const bestEpoch=best.epoch;NN.restore(model,best.weights);lastDelta=null;stopReason=`Early Stopping: beste Gewichte aus Epoche ${bestEpoch} wiederhergestellt.`;history.push({...snapshot(),restored:true});pause();return false}if(model.epoch>=1500){stopReason='Trainingslimit 1500 Epochen erreicht. Zum Neustart neu initialisieren.';pause();return false}return true}
+function step(n){pause();for(let i=0;i<n;i++)if(!trainOne())break;render()}
+function animate(){if(!running)return;for(let i=0;i<5;i++)if(!trainOne())break;render();if(running)requestAnimationFrame(animate)}
+function canvas(id){const el=$(id),r=el.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(300,r.width||500),h=Math.max(180,r.height||260);if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}let ctx=el.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#f8fafd';ctx.fillRect(0,0,w,h);return{ctx,w,h}}
+function color(p){let t=clamp(p,0,1,.5);return `rgb(${Math.round(226+25*t)},${Math.round(238-35*t)},${Math.round(253-29*t)})`}
+function netDraw(){const {ctx,w,h}=canvas('network');let x=[+$('x1').value,+$('x2').value],f=NN.forward(model,x);const padding=42,top=45,bottom=29;let pos=model.dims.map((n,l)=>Array.from({length:n},(_,i)=>({x:padding+(w-2*padding)*l/(model.dims.length-1),y:n===1?(top+h-bottom)/2:top+(h-top-bottom)*i/(n-1)})));let max=Math.max(.5,...model.W.flat(2).map(Math.abs));for(let l=0;l<model.W.length;l++)for(let j=0;j<model.W[l].length;j++)for(let k=0;k<model.W[l][j].length;k++){let v=model.W[l][j][k],a=pos[l][k],b=pos[l+1][j];ctx.strokeStyle=v>=0?'rgba(36,88,198,.34)':'rgba(184,56,81,.34)';ctx.lineWidth=.5+3.4*Math.abs(v)/max;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();if(model.dims.every(n=>n<=3)&&w>450){ctx.fillStyle=v>=0?'#2458c6':'#b83851';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(v.toFixed(2),a.x+(b.x-a.x)*.54,a.y+(b.y-a.y)*.54-3)}}
+let rad=Math.min(19,(h-top-bottom)/Math.max(1,...model.dims.map(n=>n-1))*.42,Math.max(8,(w-2*padding)/(model.dims.length-1)*.19));for(let l=0;l<pos.length;l++){ctx.fillStyle='#52647a';ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.fillText(l===0?'Input':l===pos.length-1?'Output':`Hidden ${l}`,pos[l][0].x,17);ctx.fillText(String(model.dims[l])+' N.',pos[l][0].x,h-7);for(let i=0;i<pos[l].length;i++){let p=pos[l][i],v=f.A[l][i];ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fillStyle=l===pos.length-1?color(v):v>=0?'#dceaff':'#fbe0e6';ctx.fill();ctx.strokeStyle='#4b668c';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#182a43';ctx.font=`${rad<11?8:10}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v.toFixed(2),p.x,p.y);ctx.textBaseline='alphabetic'}}
+let y=NN.target(...x);$('x1v').textContent=x[0].toFixed(2);$('x2v').textContent=x[1].toFixed(2);$('prob').textContent=f.p.toFixed(3);$('expected').textContent=y;$('predicted').textContent=+(f.p>=.5);$('absError').textContent=fmt(Math.abs(f.p-y));$('exampleLoss').textContent=fmt(NN.loss(f.p,y));}
+function plot(){const {ctx,w,h}=canvas('curves');let m={l:46,r:15,t:22,b:32};let maxX=Math.max(1,history[history.length-1].epoch);let maxY=Math.max(1,...history.map(s=>Math.max(s.train.loss,s.val.loss)))*1.05;let xx=e=>m.l+(w-m.l-m.r)*e/maxX,yy=v=>h-m.b-(h-m.b-m.t)*v/maxY;ctx.font='11px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';for(let i=0;i<=4;i++){let v=maxY*i/4,y=yy(v);ctx.strokeStyle='#d9e2ef';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.fillStyle='#52647a';ctx.fillText(v.toFixed(2),m.l-6,y)}ctx.textBaseline='alphabetic';ctx.textAlign='center';for(let i=0;i<=4;i++){let e=Math.round(maxX*i/4);ctx.fillStyle='#52647a';ctx.fillText(e,xx(e),h-12)}for(const [key,c] of [['train','#2458c6'],['val','#087c72']]){ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();history.forEach((s,i)=>{let x=xx(s.epoch),y=yy(s[key].loss);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.stroke();const end=history[history.length-1];ctx.fillStyle=c;ctx.beginPath();ctx.arc(xx(end.epoch),yy(end[key].loss),3,0,Math.PI*2);ctx.fill()}$('curveHint').textContent=best?`Bester beobachteter Validierungsloss: ${fmt(best.loss)} (Epoche ${best.epoch}).`:'Starte Training und beobachte den Verlauf.'}
+function surface(){const {ctx,w,h}=canvas('map');let side=Math.max(120,Math.min(w-50,h-45)),left=(w-side)/2,top=12;let tx=x=>left+(x+1)*side/2,ty=y=>top+(1-y)*side/2;let n=36,cell=side/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){let p=NN.forward(model,[-1+2*(i+.5)/n,1-2*(j+.5)/n]).p;ctx.fillStyle=color(p);ctx.fillRect(left+i*cell,top+j*cell,cell+1,cell+1)}ctx.strokeStyle='#6b8095';ctx.strokeRect(left,top,side,side);ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#34495c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(tx(0),ty(0),Math.sqrt(.6)*side/2,0,Math.PI*2);ctx.stroke();ctx.restore();for(let i=0;i<data.train.length;i++){let d=data.train[i];ctx.beginPath();ctx.arc(tx(d.x[0]),ty(d.x[1]),data.train.length>250?2.1:3.1,0,Math.PI*2);ctx.fillStyle=d.y?'#b83851':'#2458c6';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=.65;ctx.stroke()}let x=tx(+$('x1').value),y=ty(+$('x2').value);ctx.strokeStyle='#111e31';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();ctx.fillStyle='#52647a';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('x₁: −1 bis +1',left+side/2,top+side+18);ctx.save();ctx.translate(left-13,top+side/2);ctx.rotate(-Math.PI/2);ctx.fillText('x₂: −1 bis +1',0,0);ctx.restore()}
+function weightTable(){let l=Number($('weightLayer').value)||0;const b=$('weightRows');b.replaceChildren();let m=model.W[l];m.forEach((row,j)=>row.forEach((v,k)=>{let tr=document.createElement('tr');[`N${k+1} → N${j+1}`,v.toFixed(5),lastDelta?(lastDelta.W[l][j][k]>=0?'+':'')+lastDelta.W[l][j][k].toFixed(5):'—'].forEach(s=>{let td=document.createElement('td');td.textContent=s;tr.append(td)});b.append(tr)}));model.b[l].forEach((v,j)=>{let tr=document.createElement('tr');[`Bias → N${j+1}`,v.toFixed(5),lastDelta?(lastDelta.b[l][j]>=0?'+':'')+lastDelta.b[l][j].toFixed(5):'—'].forEach(s=>{let td=document.createElement('td');td.textContent=s;tr.append(td)});b.append(tr)})}
+function render(){const s=history[history.length-1];$('epoch').textContent=model.epoch;$('params').textContent=NN.params(model)+' Gewichte und Biases';$('architecture').textContent=model.dims.join(' → ');$('trainAcc').textContent=pct(s.train.accuracy);$('valAcc').textContent=pct(s.val.accuracy);$('trainLoss').textContent='Loss '+fmt(s.train.loss);$('valLoss').textContent='Loss '+fmt(s.val.loss);const gap=s.train.accuracy-s.val.accuracy;$('gap').textContent=(gap*100).toFixed(1);$('testResult').textContent=testMetrics?`Test: ${pct(testMetrics.accuracy)} Genauigkeit, Loss ${fmt(testMetrics.loss)}, Recall ${pct(testMetrics.recall)} · TP ${testMetrics.tp} / FP ${testMetrics.fp} / TN ${testMetrics.tn} / FN ${testMetrics.fn}`:'Testset bleibt bis zum Klick unangetastet.';let msg='Trainings- und Validierungsloss über mehrere Epochen vergleichen.';if(model.epoch>=20){if(s.train.accuracy<.72&&s.val.accuracy<.72)msg='Mögliches Underfitting: beide Genauigkeiten niedrig. Prüfe Modellkapazität, Lernrate, Trainingsdauer und Labelqualität.';else if(gap>.12&&best&&s.val.loss>best.loss+.04)msg='Mögliches Overfitting: deutliche Genauigkeitslücke und gestiegener Validierungsloss. Vergleiche einfacheres Netz, bessere Daten oder Regularisierung.';else if(gap>.12)msg='Generalisierungslücke sichtbar. Prüfe Lernkurve, Stichprobengröße und Datenqualität; das ist noch kein Beweis für Overfitting.';else if(s.train.accuracy>.82&&s.val.accuracy>.82)msg='Training und Validierung sind in diesem künstlichen Beispiel gut. Überprüfe das feste Modell am unabhängigen Testset.'}$('diagnosis').textContent=stopReason?stopReason+' '+msg:msg;$('status').textContent=stopReason||`Modell: ${model.dims.join('–')} · Seed ${model.config.seed} · ${running?'Training läuft':'Bereit'}`;$('one').disabled=!!stopReason;$('many').disabled=!!stopReason;$('run').disabled=!!stopReason;netDraw();plot();surface();weightTable()}
+function renderLogs(){const box=$('logList');box.replaceChildren();if(!logs.length){box.textContent='Noch kein eigener Lauf protokolliert.';return}logs.slice().reverse().forEach(l=>{let a=document.createElement('div');a.style.cssText='padding:10px 0;border-bottom:1px solid #dce4ef';let strong=document.createElement('strong');strong.textContent=`${l.config.layers} Hidden × ${l.config.width} · ${l.epoch} Epochen · Seed ${l.config.seed}`;a.append(strong);let p=document.createElement('p');p.textContent=`Training ${pct(l.train.accuracy)} · Validierung ${pct(l.val.accuracy)} · Test ${l.test?pct(l.test.accuracy):'nicht ausgewertet'} · Val.-Loss ${fmt(l.val.loss)}`;a.append(p);if(l.notes){let t=document.createElement('p');t.textContent=l.notes;a.append(t)}box.append(a)})}
+function dl(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('applyPreset').onclick=()=>{setFields(REFERENCE[+$('preset').value].config);reset()};$('reset').onclick=reset;$('one').onclick=()=>step(1);$('many').onclick=()=>step(25);$('run').onclick=()=>{if(running){pause();render()}else{running=true;$('run').textContent='Pause';animate()}};$('test').onclick=()=>{pause();testMetrics=NN.metrics(model,data.test);render()};for(const id of ['x1','x2'])$(id).oninput=()=>{netDraw();surface()};$('weightLayer').onchange=weightTable;$('log').onclick=()=>{pause();const s=history[history.length-1];logs.push({date:new Date().toISOString(),config:{...model.config},epoch:s.epoch,train:s.train,val:s.val,test:testMetrics,notes:$('notes').value});try{localStorage.setItem('wbs-deep-learning-log-v1',JSON.stringify(logs))}catch{}renderLogs();render()};$('export').onclick=()=>{let content='# Deep Learning – Versuchsprotokoll\n\n'+logs.map((l,i)=>`## Lauf ${i+1} – ${l.date}\n\nKonfiguration: ${JSON.stringify(l.config)}\n\nEpoche: ${l.epoch}; Training: ${pct(l.train.accuracy)}; Validierung: ${pct(l.val.accuracy)}; Test: ${l.test?pct(l.test.accuracy):'nicht ausgewertet'}; Validierungsloss: ${fmt(l.val.loss)}.\n\n${l.notes||'Keine Notiz'}\n`).join('\n');if($('notes').value)content+='\n## Aktuelle Notiz\n'+$('notes').value;dl('Deep_Learning_Versuchsprotokoll.md',content,'text/markdown;charset=utf-8')};$('csv').onclick=()=>dl('Deep_Learning_Lernkurve.csv','Epoche;Train_Loss;Val_Loss;Train_Accuracy;Val_Accuracy;Beste_Gewichte_wiederhergestellt\n'+history.map(s=>[s.epoch,s.train.loss,s.val.loss,s.train.accuracy,s.val.accuracy,s.restored?'ja':'nein'].join(';')).join('\n'),'text/csv;charset=utf-8');
+for(const r of REFERENCE){const tr=document.createElement('tr');[r.name,r.config.layers?`${r.config.layers} × ${r.config.width}`:'keine Hidden Layer',`${r.config.n} / ${r.config.noise*100} % Rauschen`,r.epoch,r.params,pct(r.train.accuracy),pct(r.val.accuracy),pct(r.test.accuracy),fmt(r.val.loss)].forEach(s=>{let td=document.createElement('td');td.textContent=s;tr.append(td)});$('referenceRows').append(tr)}$('referenceInsight').textContent=`Interpretation: Linear (Test ${pct(REFERENCE[0].test.accuracy)}) erfasst die Kreisgrenze schlecht. Das kompakte Netz erreicht ${pct(REFERENCE[1].test.accuracy)}, zwei Hidden Layers ${pct(REFERENCE[2].test.accuracy)}. Beim tiefen Netz mit wenigen, verrauschten Daten ist die Trainingsleistung ${pct(REFERENCE[3].train.accuracy)} deutlich höher als die Validierung ${pct(REFERENCE[3].val.accuracy)}; der Validierungsloss steigt bei langem Training. Moderate Regularisierung senkt den Validierungsloss von ${fmt(REFERENCE[3].val.loss)} auf ${fmt(REFERENCE[4].val.loss)} und verändert den Testwert von ${pct(REFERENCE[3].test.accuracy)} auf ${pct(REFERENCE[4].test.accuracy)}. Das ist nur ein reproduzierbares didaktisches Beispiel, kein allgemeiner Leistungsnachweis.`;
+window.addEventListener('resize',()=>{if(model){netDraw();plot();surface()}});setFields(REFERENCE[2].config);reset();renderLogs();})();
+</script></body></html>
