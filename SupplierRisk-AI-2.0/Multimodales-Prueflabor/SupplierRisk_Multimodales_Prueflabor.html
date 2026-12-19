@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+<title>SupplierRisk · Multimodales Prüflabor</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--line:#dce4ed;--ink:#17263a;--muted:#586a81;--nav:#142b45;--accent:#0f766e;--accent-soft:#edf9f7;--warn:#a15c07;--bad:#b42318;--good:#16734c;--shadow:0 10px 24px #2946640a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.53 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#1764a0;text-underline-offset:3px}header{background:var(--nav);color:white;padding:28px 5vw 24px}header .brand{font-size:13px;font-weight:650;letter-spacing:1.6px;color:#99ddd4;text-transform:uppercase}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:7px 0 9px}header p{max-width:850px;margin:0;color:#d7e5f1}nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;padding:12px 5vw}nav a{text-decoration:none;font-weight:650;color:#243f59}main{max-width:1280px;margin:auto;padding:26px 28px 60px}h2{font-size:23px;margin:0 0 12px}h3{margin:0 0 6px;font-size:17px}p{margin:6px 0 12px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}.metric,section{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);border-radius:11px}.metric{padding:14px 16px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:30px;font-weight:720;letter-spacing:-.7px}section{padding:23px;margin-bottom:20px;scroll-margin-top:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}button,.pick{border-radius:7px;border:1px solid var(--line);padding:9px 13px;background:#fff;color:var(--ink);font:inherit;font-weight:640;cursor:pointer}button.primary,.pick.primary{background:var(--accent);border-color:var(--accent);color:white}button:hover,.pick:hover{filter:brightness(.96)}button:disabled{opacity:.42;cursor:not-allowed}input[type=file]{max-width:100%;font-size:14px}input[type=date],input[type=text],select,textarea{width:100%;background:#fff;border:1px solid #becbd8;border-radius:6px;padding:8px 10px;font:inherit;color:var(--ink)}textarea{min-height:120px;resize:vertical}.label{font-weight:620;display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:13px}.status{border-left:4px solid var(--accent);padding:9px 12px;background:var(--accent-soft);border-radius:4px;margin:12px 0;white-space:pre-wrap}.status.warning{border-color:var(--warn);background:#fff7e6}.status.error{border-color:var(--bad);background:#fff1f0}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field{margin:8px 0 12px}.tablewrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#edf2f7;z-index:1}tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:12px;font-weight:700;white-space:nowrap}.tag.bad{color:var(--bad);background:#fff3f2;border-color:#ffc9c6}.tag.good{color:var(--good);background:#e8f7ef;border-color:#b9e5cd}.tag.wait{color:var(--warn);background:#fff6e8;border-color:#f5dcad}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.source{border:1px solid var(--line);border-radius:8px;padding:13px}.source h3{margin:0 0 5px}.source p{font-size:13px;color:var(--muted);margin:0 0 8px}.preview{min-height:135px;background:#edf2f7;border-radius:8px;padding:10px;overflow:hidden}.preview img,.preview video{display:block;max-height:370px;max-width:100%;margin:auto}.preview iframe{display:block;width:100%;height:420px;border:0;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#f3f6fa;padding:12px;border-radius:6px;font:13px/1.45 ui-monospace,monospace}.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.qbox{border:1px solid var(--line);border-radius:7px;padding:12px}.qbox b{display:block}.qbox small{color:var(--muted)}footer{font-size:13px;color:var(--muted);text-align:center;margin:20px}button:focus,a:focus,input:focus,textarea:focus,select:focus{outline:2px solid #258c87;outline-offset:2px}@media(max-width:850px){.summary,.qgrid{grid-template-columns:repeat(2,1fr)}.source-grid,.columns{grid-template-columns:1fr 1fr}}@media(max-width:600px){main{padding:16px 10px}.split,.source-grid,.columns{grid-template-columns:1fr}section{padding:15px}.summary{gap:7px}.metric{padding:11px}.metric strong{font-size:25px}}
+</style></head>
+<body>
+<header><div class="brand">SupplierRisk · Arbeitsmodul</div><h1>Multimodales Prüflabor</h1><p>Lokale Datenqualitätsprüfung für Lebensläufe, Zertifikate, Dokumente, Bilder und Videos. Kein Upload, keine externe API, keine automatische Lieferantenfreigabe.</p></header>
+<nav><a href="#daten">Datenprüfung</a><a href="#medien">Medienbelege</a><a href="#quattro">Prüfstatus</a><a href="#quellen">Datenquellen</a></nav>
+<main>
+<div class="summary" aria-label="Prüfstatistik">
+<div class="metric"><span>Geladene Datensätze</span><strong id="nLoaded">0</strong></div><div class="metric"><span>Geprüfte Datensätze</span><strong id="nChecked">0</strong></div><div class="metric"><span>Mit Prüfbefund</span><strong id="nIssues">0</strong></div><div class="metric"><span>Ohne erkannten Befund</span><strong id="nClean">0</strong></div>
+</div>
+<section id="daten"><h2>1. Datenprüfung</h2><p>JSON mit Lebenslaufpaaren oder Zertifikatsdaten lokal einlesen. Nur die freigegebenen Eingabefelder werden übernommen; vorhandene Soll-Labels werden nicht in den Prüflauf übernommen.</p>
+<div class="split">
+<div><label class="label" for="dataFile">Lokale JSON-Datei</label><input type="file" id="dataFile" accept=".json,application/json"><div class="controls"><button id="demo">Synthetische Demo laden</button><button id="run" class="primary" disabled>Q1-Prüfung starten</button></div><p class="muted">Unterstützt: <code>faelle</code> (Original/Weitergabe, beispielsweise Datensatz M), <code>records</code> oder Array mit Zertifikaten. Keine Internetverbindung erforderlich.</p></div>
+<div><label class="label" for="asof">Prüfstichtag für Zertifikate</label><input type="date" id="asof" value="2026-12-19"><p class="muted">Das Ablaufdatum gilt einschließlich dieses Tages. Ein abgelaufenes Zertifikat ist ein Befund, aber noch kein Beweis für einen fehlerhaften Registereintrag oder eine konkrete Pflichtverletzung.</p></div>
+</div>
+<div class="status" id="loadStatus" role="status">Bereit. Lade eine Datei oder nutze die gekennzeichnete Demo.</div>
+<div class="controls"><button id="blindExport" disabled>Bereinigte Testeingaben exportieren</button><button id="export" disabled>Prüfprotokoll JSON exportieren</button><label for="filter">Ansicht</label><select id="filter" style="width:auto;padding:8px"><option value="all">Alle</option><option value="issue">Mit Befund</option><option value="clean">Ohne Befund</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Fall-ID</th><th>Datentyp</th><th>Q1-Status</th><th>Konkrete Befunde</th></tr></thead><tbody id="results"><tr><td colspan="4" class="muted">Noch kein Test ausgeführt.</td></tr></tbody></table></div>
+<details><summary>Unabhängige Auswertung (optional, nach dem Prüflauf)</summary><p class="muted">Lade die separate Referenzdatei erst nach Abschluss. Bewertet wird nur, ob das lokale Regelmodul je Fall irgendeinen Befund meldet; keine Bewertung sämtlicher Fehlerarten oder KI-Leistung.</p><input type="file" id="truthFile" accept=".json,application/json" disabled><div id="evalStatus" class="status" role="status">Keine Referenz geladen.</div></details>
+</section>
+<section id="medien"><h2>2. Medienbeleg und Textabgleich</h2><p>Ein Bild, PDF oder Video lokal auswählen und in der Vorschau ansehen. Originaltext und vorhandenen OCR-/Transkripttext selbst eingeben oder einfügen. Es findet keine automatische OCR, Transkription oder Echtheitsprüfung statt.</p>
+<div class="split"><div><label class="label" for="mediaFile">Lokale Datei (PDF, Bild, Video)</label><input type="file" id="mediaFile" accept="image/png,image/jpeg,image/webp,application/pdf,video/mp4,video/webm,video/ogg"><div class="preview" id="preview"><span class="muted">Keine Datei ausgewählt.</span></div><div id="meta" class="muted" style="overflow-wrap:anywhere"></div></div><div><div class="field"><label class="label" for="mediaRef">Fundstelle (Seite, Zeitposition oder Bildbereich)</label><input type="text" id="mediaRef" placeholder="z. B. Seite 2, Zeile 4 oder 00:01:14"></div><div class="field"><label class="label" for="originalText">Originaltext / manuell bestätigter Beleg</label><textarea id="originalText" placeholder="Aussage aus Originaldatei"></textarea></div><div class="field"><label class="label" for="candidateText">OCR-, Modell- oder Transkripttext</label><textarea id="candidateText" placeholder="Zu prüfender Auszug"></textarea></div><div class="controls"><button class="primary" id="compare">Textabgleich ausführen</button><button id="clearMedia">Medieneingaben löschen</button></div><div class="status" id="compareStatus" role="status">Q3 offen – noch kein Textabgleich.</div><pre id="diffView" hidden></pre></div></div>
+</section>
+<section id="quattro"><h2>3. Vier Prüfwege und Nachweis</h2>
+<div class="qgrid">
+<div class="qbox"><b>Q1 · Regelprüfung</b><span id="q1" class="tag wait">OFFEN</span><p class="muted">Lokal geprüfte Formate, Daten und Unterschiede.</p></div>
+<div class="qbox"><b>Q2 · Semantik</b><span class="tag wait">OFFEN</span><p class="muted">Separater Modelllauf erforderlich. Keine KI-Inferenz im HTML.</p></div>
+<div class="qbox"><b>Q3 · Evidenz</b><span id="q3" class="tag wait">OFFEN</span><p class="muted">Textvergleich unterstützt die manuelle Belegprüfung.</p></div>
+<div class="qbox"><b>Q4 · Gegenprüfung</b><span id="q4" class="tag wait">OFFEN</span><p class="muted">Software-Selbsttest; fachlicher Blindtest bleibt separat.</p></div></div>
+<div class="controls"><button id="selfTest">Regelmodul-Selbsttest ausführen</button></div><div id="selfStatus" class="status" role="status">Noch keine Gegenprüfung ausgeführt.</div><p class="muted"><strong>Freigabestatus: HOLD.</strong> Ohne echte semantische, fachliche und unabhängige Prüfung keine operative Freigabe. Datenqualitätsbefunde sind keine Lieferanten-Risikoampeln.</p>
+</section>
+<section id="quellen"><h2>4. Öffentliche Datenquellen</h2><p>Zur Orientierung und gezielten, genehmigten Auswahl. Diese externen Links sind keine integrierten Live-Connectoren.</p>
+<div class="source-grid" id="sourceGrid"></div>
+<p class="muted" style="margin-top:14px">Vor größeren Downloads Nutzungsbedingungen, Lizenz, Datenschutz und Infrastrukturkosten prüfen. Nur notwendige Stichproben verarbeiten; unbekannte PDF-Dateien in einer isolierten Umgebung prüfen. Dieser Prototyp lädt keine Internetdaten automatisch.</p>
+</section>
+<footer>Eigenständiger Offline-Arbeitsprototyp · Daten bleiben im aktuellen Browser-Tab, bis du einen Export auslöst.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={records:[],registry:{firms:[],certs:[]},results:[],run:null,media:null,objectURL:null,comparison:null,self:null,evaluation:null,demo:false};
+const validDate=value=>{if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const date=new Date(value+"T00:00:00Z");return !Number.isNaN(+date)&&date.toISOString().slice(0,10)===value?date:null};
+const fmt=d=>d.toISOString().slice(0,10);
+function calendarMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n;const first=new Date(Date.UTC(y,m,1));const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();return new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),Math.min(d.getUTCDate(),last)));}
+const plusDays=(d,n)=>new Date(+d+n*86400000);
+function issue(code,detail,side=""){return {code,detail,side}}
+function cvCheck(lines,reg,side){
+ const out=[],add=(c,d)=>out.push(issue(c,d,side));
+ if(!Array.isArray(lines)||lines.length<8){add("CV_FORMAT","Fassung fehlt oder ist zu kurz.");return out;}
+ const starts=(p)=>lines.find(x=>typeof x==="string"&&x.startsWith(p)); const value=p=>starts(p)?.slice(p.length);
+ const s=validDate(value("Stand Lebenslauf: ")),a=validDate(value("Verfügbar ab: "));
+ if(!s)add("CV_STAND","Lebenslaufstand fehlt oder ist kein gültiges ISO-Datum.");
+ if(!a)add("CV_AVAILABLE","Verfügbarkeit fehlt oder ist kein gültiges ISO-Datum.");
+ if(s&&a&&a<=s)add("CV_AVAILABILITY","Verfügbarkeit liegt nicht nach Lebenslaufstand.");
+ const station=[];
+ for(const text of lines.filter(l=>typeof l==="string"&&l.startsWith("Station: "))){
+  const p=text.slice(9).split(" ; "); if(p.length!==4){add("CV_STATION_FORMAT",text);continue;}
+  const st=validDate(p[0]),en=validDate(p[1]); if(!st||!en){add("CV_DATE",text);continue;}
+  if(en<st){add("CV_INTERVAL",text);continue;}
+  if(s&&(st>s||en>s))add("CV_AFTER_STAND",text);
+  if(a&&a<=en)add("CV_AVAILABLE_BEFORE_END",text);
+  if(reg.firms.length&&!reg.firms.includes(p[2]))add("CV_FIRM_REGISTER",p[2]);
+  station.push({st,en,text});
+ }
+ if(station.length<2||station.length>6)add("CV_STATION_COUNT","Anzahl gültiger Stationen außerhalb 2–6: "+station.length);
+ for(let i=1;i<station.length;i++){const prev=station[i-1],cur=station[i];if(cur.st<=prev.en)add("CV_OVERLAP",cur.text);else if(cur.st>calendarMonths(plusDays(prev.en,1),6))add("CV_GAP","Lücke größer als sechs Kalendermonate: "+cur.text);}
+ if(new Set(station.map(x=>x.text)).size!==station.length)add("CV_DUPLICATE","Mindestens eine identische Station ist doppelt enthalten.");
+ for(const line of lines.filter(l=>typeof l==="string"&&l.startsWith("Zertifikat: "))){
+  const match=line.match(/^Zertifikat: (.+) \((\d{4})\)$/);if(!match){add("CV_CERT_FORMAT",line);continue;}
+  if(s&&+match[2]>s.getUTCFullYear())add("CV_CERT_YEAR",line);
+  if(reg.certs.length&&!reg.certs.includes(match[1]))add("CV_CERT_REGISTER",match[1]);
+ }
+ const email=value("E-Mail: ");if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))add("CV_EMAIL","E-Mail-Format fehlt oder ist auffällig.");
+ return out;
+}
+function exactDiff(a,b){
+ if(a.length===b.length){const indices=[];for(let i=0;i<a.length;i++){if(a[i]!==b[i])indices.push(i+1)}return {same:indices.length===0,summary:"Abweichende Zeilen: "+indices.length+(indices.length?" ("+indices.slice(0,25).join(", ")+")":"")}}
+ if(Math.abs(a.length-b.length)===1){const longer=a.length>b.length?a:b, shorter=a.length>b.length?b:a;const pos=longer.findIndex((x,i)=>x!==shorter[i]);const k=pos<0?longer.length-1:pos;const match=longer.slice(0,k).concat(longer.slice(k+1)).every((x,i)=>x===shorter[i]);if(match)return {same:false,summary:(a.length>b.length?"Fehlende Zeile":"Zusätzliche Zeile")+" "+(k+1)+": "+longer[k]}}
+ return {same:false,summary:"Unterschiedliche Zeilenzahl: "+a.length+" → "+b.length+"; weitere Änderungen möglich."}
+}
+function certCheck(r,asof){
+ const out=[];const a=validDate(r.issued),b=validDate(r.expires),s=validDate(asof);
+ if(!a)out.push(issue("CERT_ISSUED","Ausstellungsdatum fehlt/ungültig."));
+ if(!b)out.push(issue("CERT_EXPIRES","Ablaufdatum fehlt/ungültig."));
+ if(a&&b&&b<a)out.push(issue("CERT_INTERVAL","Ablauf liegt vor Ausstellung."));
+ if(s&&a&&a>s)out.push(issue("CERT_FUTURE","Ausstellung liegt nach Prüfstichtag."));
+ if(s&&b&&b<s)out.push(issue("CERT_EXPIRED","Ablaufdatum "+r.expires+" liegt vor "+asof+"."));
+ if(s&&b&&b<s&&["active","valid","gültig","issued","aktiv"].includes(r.status.toLowerCase()))out.push(issue("CERT_STATUS_REVIEW","Status und Ablaufdatum separat verifizieren (Verdacht, kein Beweis)."));
+ if(["withdrawn","suspended","revoked","widerrufen","ausgesetzt"].includes(r.status.toLowerCase()))out.push(issue("CERT_STATUS","Status: "+r.status+" (fachliche Prüfung erforderlich)."));
+ return out
+}
+function convert(data) {
+ const src=Array.isArray(data)?data:(data.faelle||data.records||data.cases);
+ if(!Array.isArray(src)||!src.length)throw Error("Keine Datensätze gefunden. Erwartet: Array, faelle, cases oder records.");
+ if(src.length>10000)throw Error("Maximal 10.000 Fälle pro lokalem Lauf; kleinere Stichprobe verwenden.");
+ const idset=new Set();let ignored=0;
+ const records=src.map((raw,i)=>{
+  if(!raw||typeof raw!=="object")throw Error("Ungültiger Datensatz "+(i+1));
+  const id=String(raw.id??raw.case_id??("REC-"+(i+1)));
+  if(idset.has(id))throw Error("Doppelte Fall-ID: "+id);idset.add(id);
+  if("ebene" in raw||"fehlerart" in raw||"fehlerzeile" in raw||"begruendung" in raw||"expected" in raw)ignored++;
+  if(Array.isArray(raw.original)&&Array.isArray(raw.weitergabe)){
+   if(!raw.original.every(x=>typeof x==="string")||!raw.weitergabe.every(x=>typeof x==="string"))throw Error("Lebenslaufzeilen müssen Text sein: "+id);
+   return {id,type:"cv",original:raw.original.slice(),weitergabe:raw.weitergabe.slice()};
+  }
+  return {id,type:"certificate",issued:String(raw.issued??raw.ausstellung??raw.issuedOn??""),expires:String(raw.expires??raw.ablauf??raw.expiresOn??""),status:String(raw.status??"")};
+ });
+ const firms=Array.isArray(data.register?.firmen)?data.register.firmen.filter(x=>typeof x==="string"):[];
+ const certs=Array.isArray(data.register?.zertifikate)?data.register.zertifikate.filter(x=>typeof x==="string"):[];
+ return {records,registry:{firms,certs},ignored}
+}
+function evaluateRecords(records,reg,asof){
+ return records.map(r=>{
+  let findings=[];
+  if(r.type==="cv"){
+   findings=cvCheck(r.original,reg,"Original");
+   const diff=exactDiff(r.original,r.weitergabe);
+   if(!diff.same){findings.push(issue("CV_TRANSFER_DIFF",diff.summary,"Weitergabe"));findings.push(...cvCheck(r.weitergabe,reg,"Weitergabe"))}
+  }else findings=certCheck(r,asof);
+  return {id:r.id,type:r.type,findings,status:findings.length?"BEFUND":"KEIN_BEFUND_ERKANNT"}
+ })
+}
+function showStatus(id,msg,kind=""){let el=$(id);el.textContent=msg;el.className="status"+(kind?" "+kind:"")}
+function setTag(id,msg,kind="wait"){let el=$(id);el.textContent=msg;el.className="tag "+kind}
+function count(){let issues=state.results.filter(x=>x.findings.length).length;$("nLoaded").textContent=state.records.length;$("nChecked").textContent=state.results.length;$("nIssues").textContent=issues;$("nClean").textContent=state.results.length-issues}
+function render(){
+ count();const body=$("results");body.replaceChildren();
+ const filter=$("filter").value;let shown=state.results.filter(x=>filter==="all"||(filter==="issue"&&x.findings.length)||(filter==="clean"&&!x.findings.length));
+ if(!shown.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="Keine Ergebnisse in dieser Ansicht.";tr.append(td);body.append(tr);return}
+ for(const x of shown.slice(0,500)){const tr=document.createElement("tr");for(const value of [x.id,x.type==="cv"?"Lebenslauf":"Zertifikat",x.findings.length?"BEFUND":"KEIN BEFUND",x.findings.map(f=>[f.side,f.code,f.detail].filter(Boolean).join(" · ")).join("\n")||"Keine durch die implementierten Regeln erkennbare Auffälligkeit."]){const td=document.createElement("td");td.textContent=value;td.style.whiteSpace="pre-wrap";tr.append(td)}body.append(tr)}
+ if(shown.length>500){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="Anzeige auf 500 Zeilen begrenzt; alle "+shown.length+" Ergebnisse im JSON-Export.";tr.append(td);body.append(tr)}
+}
+function invalidate(){
+ state.results=[];state.run=null;state.evaluation=null;$("export").disabled=true;$("truthFile").disabled=true;$("truthFile").value="";setTag("q1","OFFEN");showStatus("evalStatus","Keine Referenz geladen.");render();
+}
+function loadData(raw,demo=false){
+ const value=convert(raw);state.records=value.records;state.registry=value.registry;state.demo=demo;invalidate();
+ $("run").disabled=false;$("blindExport").disabled=false;
+ showStatus("loadStatus",(demo?"SYNTHETISCHE DEMO · ":"")+state.records.length+" Datensätze geladen. "+value.ignored+" Datensätze mit vorhandenen Lösungs-/Bewertungsfeldern auf reine Eingaben reduziert.");
+}
+function run(){
+ if(!state.records.length)return;const asof=$("asof").value;if(!validDate(asof)){showStatus("loadStatus","Bitte gültigen Prüfstichtag eingeben.","error");return}
+ const start=performance.now();state.results=evaluateRecords(state.records,state.registry,asof);state.run={timestamp:new Date().toISOString(),asof,elapsed_ms:Math.round((performance.now()-start)*100)/100,mode:state.demo?"synthetic_demo":"local_import",rule_version:"lab-q1-v1"};state.evaluation=null;$("truthFile").value="";showStatus("evalStatus","Keine Referenz geladen.");
+ $("export").disabled=false;$("truthFile").disabled=false;setTag("q1","AUSGEFÜHRT","good");render();showStatus("loadStatus","Q1 ausgeführt: "+state.results.length+" Datensätze in "+state.run.elapsed_ms+" ms lokal geprüft. Nur implementierte Regeln; kein KI-/Compliance-Nachweis.")
+}
+function makeDownload(name,data){
+ const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});const u=URL.createObjectURL(b);const link=document.createElement("a");link.href=u;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),500);
+}
+const demoData={records:[
+ {id:"DEMO-01",issued:"2024-12-20",expires:"2026-12-19",status:"valid"},
+ {id:"DEMO-02",issued:"2025-03-01",expires:"2026-12-18",status:"valid"},
+ {id:"DEMO-03",issued:"2025-02-29",expires:"2026-12-21",status:"issued"},
+ {id:"DEMO-04",issued:"2026-01-01",expires:"2025-12-31",status:"withdrawn"}]};
+$("dataFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error("Datei zu groß (>20 MB). Bitte eine Stichprobe verwenden.");loadData(JSON.parse(await f.text()))}catch(err){showStatus("loadStatus",String(err.message),"error")}finally{e.target.value=""}});
+$("demo").addEventListener("click",()=>loadData(demoData,true));$("run").addEventListener("click",run);$("asof").addEventListener("change",()=>{if(state.run){invalidate();showStatus("loadStatus","Prüfstichtag geändert. Bitte Q1 neu starten.")}});
+$("filter").addEventListener("change",render);
+$("blindExport").addEventListener("click",()=>makeDownload("blind-input.json",{records:state.records.map(r=>r.type==="cv"?{id:r.id,original:r.original,weitergabe:r.weitergabe}:{id:r.id,issued:r.issued,expires:r.expires,status:r.status}),register:{firmen:state.registry.firms,zertifikate:state.registry.certs}}));
+$("export").addEventListener("click",()=>makeDownload("multimodales-pruefprotokoll.json",{run:state.run,results:state.results,evaluation:state.evaluation,comparison:state.comparison,selftest:state.self,gate:"HOLD",limitations:["Q2 nicht ausgeführt","Q3 nur Textabgleich, fachliche Verifikation offen","Q4 nur Softwaretests, unabhängiger fachlicher Test offen","Keine Compliance-Freigabe"]}));
+$("truthFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f||!state.run)return;try{
+ const data=JSON.parse(await f.text());const xs=Array.isArray(data)?data:data.faelle||data.cases||data.records;if(!Array.isArray(xs))throw Error("Referenzliste fehlt.");
+ const refs=new Map();for(const x of xs){const id=String(x.id??x.case_id??"");let truth;if(typeof x.expected_error==="boolean")truth=x.expected_error;else if(["original","weitergabe","keiner"].includes(x.ebene))truth=x.ebene!=="keiner";else continue;if(refs.has(id))throw Error("Doppelte Referenz-ID "+id);refs.set(id,truth);}
+ let tp=0,fp=0,fn=0,tn=0,missing=0;
+ for(const r of state.results){if(!refs.has(r.id)){missing++;continue}const expected=refs.get(r.id),observed=!!r.findings.length;if(expected&&observed)tp++;else if(!expected&&observed)fp++;else if(expected&&!observed)fn++;else tn++;}
+ const p=tp+fp?tp/(tp+fp):null,rec=tp+fn?tp/(tp+fn):null,f1=2*tp+fp+fn?2*tp/(2*tp+fp+fn):null;
+ if(tp+fp+fn+tn===0)throw Error("Keine übereinstimmenden Fall-IDs mit gültiger Referenz.");
+ const perc=x=>x===null?"n. a.":(x*100).toFixed(1)+" %";
+ state.evaluation={matched:tp+fp+fn+tn,missing,tp,fp,fn,tn,precision:p,recall:rec,f1};
+ showStatus("evalStatus","TP "+tp+" · FP "+fp+" · FN "+fn+" · TN "+tn+" | Precision "+perc(p)+" · Recall "+perc(rec)+" · F1 "+perc(f1)+" | Ohne Referenz: "+missing+"\nNur Fall-Befundsvergleich des lokalen Regelmoduls; Felder/Fehlerarten und KI-Leistung nicht bewertet.")
+ }catch(err){state.evaluation=null;showStatus("evalStatus",err.message,"error")}finally{e.target.value=""}
+});
+function cleanupMedia(){if(state.objectURL)URL.revokeObjectURL(state.objectURL);state.objectURL=null;state.media=null;$("preview").replaceChildren();$("preview").textContent="Keine Datei ausgewählt.";$("meta").textContent="";}
+$("mediaFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;cleanupMedia();state.comparison=null;setTag("q3","OFFEN");
+ if(file.size>100*1024*1024){showStatus("compareStatus","Datei >100 MB. Bitte kleinere Stichprobe verwenden.","error");return}
+ const type=file.type;if(!["image/jpeg","image/png","image/webp","application/pdf","video/mp4","video/webm","video/ogg"].includes(type)){showStatus("compareStatus","Dateityp nicht unterstützt.","error");return}
+ let hash=null;try{if(crypto.subtle){const bytes=await file.arrayBuffer();hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))).map(x=>x.toString(16).padStart(2,"0")).join("")}}catch{}
+ state.media={name:file.name,mime_type:type,bytes:file.size,sha256:hash};const url=URL.createObjectURL(file);state.objectURL=url;const el=document.createElement(type.startsWith("image/")?"img":type.startsWith("video/")?"video":"iframe");el.src=url;
+ if(type.startsWith("video/"))el.controls=true;else if(type==="application/pdf"){el.title="Lokale PDF-Vorschau";el.setAttribute("sandbox","");}else el.alt="Lokaler Medienbeleg";
+ $("preview").replaceChildren(el);$("meta").textContent=file.name+" · "+(file.size/1024).toFixed(1)+" KB · SHA-256 "+(hash||"nicht verfügbar");showStatus("compareStatus","Lokaler Medienbeleg geladen. Bitte Originaltext und Prüftext eintragen.")
+});
+$("compare").addEventListener("click",()=>{
+ const a=$("originalText").value,b=$("candidateText").value;
+ if(!a||!b){showStatus("compareStatus","Beide Texte sind für den Vergleich erforderlich.","error");return}
+ const linesA=a.split(/\r?\n/),linesB=b.split(/\r?\n/);const d=exactDiff(linesA,linesB);const normalize=s=>s.replace(/\s+/g," ").trim();const match=a===b,spaceMatch=normalize(a)===normalize(b);
+ state.comparison={timestamp:new Date().toISOString(),media:state.media,reference:$("mediaRef").value,exact_match:match,normalized_whitespace_match:spaceMatch,diff_summary:d.summary,original_text:a,candidate_text:b,evidence_status:"HUMAN_REVIEW_REQUIRED"};
+ setTag("q3","ABGLEICH ERFOLGT","good");showStatus("compareStatus",match?"Zeichengetreu identisch. Fachliche Bedeutung und Echtheit noch manuell prüfen.":spaceMatch?"Nur Leerraum-Normalisierung ergibt Gleichheit. "+d.summary:"Abweichung erkannt. "+d.summary,match?"":"warning");
+ $("diffView").hidden=false;$("diffView").textContent="ORIGINAL\n"+a+"\n\nPRÜFTEXT\n"+b;
+});
+$("clearMedia").addEventListener("click",()=>{cleanupMedia();$("mediaFile").value="";$("mediaRef").value="";$("originalText").value="";$("candidateText").value="";$("diffView").hidden=true;$("diffView").textContent="";state.comparison=null;setTag("q3","OFFEN");showStatus("compareStatus","Eingaben gelöscht.")});
+for(const id of ["originalText","candidateText","mediaRef"]){$(id).addEventListener("input",()=>{if(state.comparison){state.comparison=null;setTag("q3","OFFEN");$("diffView").hidden=true;showStatus("compareStatus","Eingabe geändert; bitte neu abgleichen.")}})}
+function selfTests(){
+ const d=s=>validDate(s),base=["LEBENSLAUF (ERFUNDEN, TESTDATEN)","Name: Testperson Demo","E-Mail: demo@beispiel.example","Verfügbar ab: 2026-12-20","Stand Lebenslauf: 2026-12-19","Station: 2020-01-01 ; 2022-01-31 ; A ; Fachrolle","Station: 2022-08-01 ; 2026-12-19 ; B ; Fachrolle","Kenntnis: Produktion","Zertifikat: Demo (2025)"];
+ const reg={firms:["A","B"],certs:["Demo"]},check=(name,fn)=>{try{return {name,pass:!!fn()}}catch{return {name,pass:false}}};
+ return [
+ check("Ungültiger Schalttag",()=>!d("2025-02-29")),check("Gültiger Schalttag",()=>!!d("2024-02-29")),
+ check("Genau sechs Monate Lücke zulässig",()=>cvCheck(base,reg,"").length===0),
+ check("Sechs Monate plus ein Tag",()=>{let x=base.slice();x[6]=x[6].replace("2022-08-01","2022-08-02");return cvCheck(x,reg,"").some(f=>f.code==="CV_GAP")}),
+ check("Station überschneidet sich",()=>{let x=base.slice();x[6]=x[6].replace("2022-08-01","2022-01-15");return cvCheck(x,reg,"").some(f=>f.code==="CV_OVERLAP")}),
+ check("Nicht registrierte Firma",()=>{let x=base.slice();x[5]=x[5].replace(" ; A ; "," ; C ; ");return cvCheck(x,reg,"").some(f=>f.code==="CV_FIRM_REGISTER")}),
+ check("Zertifikat am Stichtag gültig",()=>certCheck(demoData.records[0],"2026-12-19").length===0),
+ check("Ablauf vor Stichtag erkannt",()=>certCheck(demoData.records[1],"2026-12-19").some(f=>f.code==="CERT_EXPIRED")),
+ check("Ablauf vor Ausstellung erkannt",()=>certCheck(demoData.records[3],"2026-12-19").some(f=>f.code==="CERT_INTERVAL")),
+ check("Unterschiedliche Textzeile",()=>!exactDiff(["a","b"],["a","c"]).same),
+ check("Identische Textzeilen",()=>exactDiff(["a","b"],["a","b"]).same),
+ check("Fehlende Zeile",()=>exactDiff(["a","b","c"],["a","c"]).summary.includes("Fehlende Zeile")),
+ check("Soll-Felder ausgeschlossen",()=>!JSON.stringify(convert({faelle:[{id:"s",original:base,weitergabe:base,ebene:"keiner",begruendung:"geheim"}]}).records).includes("geheim"))
+ ]
+}
+$("selfTest").addEventListener("click",()=>{const checks=selfTests();state.self={timestamp:new Date().toISOString(),checks};const n=checks.filter(x=>x.pass).length;showStatus("selfStatus",n+"/"+checks.length+" lokale Softwareprüfungen bestanden.\n"+checks.map(x=>(x.pass?"✓ ":"✗ ")+x.name).join("\n"),n===checks.length?"":"error");setTag("q4",n===checks.length?"SOFTWARETEST OK":"FEHLER",n===checks.length?"good":"bad")});
+const sources=[
+ ["EU TRACES","https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/index","Öffentliche Bio-Zertifikate, Ausstellung, Ablauf und Status."],
+ ["GLEIF","https://www.gleif.org/en/lei-data/access-and-use-lei-data","Unternehmensregister und Erneuerungsfristen."],
+ ["Open Food Facts","https://world.openfoodfacts.org/","Produktbilder, strukturierte Daten und OCR; Lizenzbedingungen beachten."],
+ ["RVL-CDIP","https://adamharley.com/rvl-cdip/","400.000 Dokumentenbilder; historische Scans, auch Lebensläufe."],
+ ["DocLayNet","https://github.com/DS4SD/DocLayNet","Annotierte PDF-Seiten und komplexe Dokumentlayouts."],
+ ["SafeDocs","https://digitalcorpora.org/corpora/file-corpora/cc-main-2021-31-pdf-untruncated/","Große PDF-Sammlung aus dem Web; unbekannte PDFs isolieren."],
+ ["ORCID Public Data","https://info.orcid.org/what-is-orcid/services/annual-data-files/","Öffentliche wissenschaftliche Berufsprofile, keine vollständigen PDF-Lebensläufe."],
+ ["OpenVid-1M","https://huggingface.co/datasets/nkp37/OpenVid-1M","Videoclips mit Beschreibungen für Forschung."],
+ ["Wikimedia Commons","https://commons.wikimedia.org/wiki/Category:Videos","Frei lizenzierte Videos und Bilder, Einzellizenz prüfen."]
+];
+for(const [name,url,desc] of sources){const box=document.createElement("div");box.className="source";const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent=desc;const a=document.createElement("a");a.href=url;a.textContent="Quelle öffnen";a.target="_blank";a.rel="noopener noreferrer";box.append(h,p,a);$("sourceGrid").append(box)}
+</script>
+</body></html>
