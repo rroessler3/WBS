@@ -6,6 +6,7 @@ Aktualisierte Lernfassung zum Unterricht vom 21.12.2026. Nur freigegebene Lernma
 - [Master-Skript (Word)](KI-Manager_Master-Skript_Abschlussfassung.docx) – Bearbeitbare Lernfassung
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html) – Daten aufbereiten und Methoden bewerten
 - [Neuronale Netze](WBS_Deep_Learning_Labor.html) – Netz trainieren und Modellqualität prüfen
+- [Clustering-Lernlabor](WBS_Clustering_Lernlabor.html) – k-Means, DBSCAN und PCA interaktiv vergleichen
 - [Testlabor-Anleitung](Testlabor_Anleitung.html) – Versuche Schritt für Schritt
 - [SupplierRisk: Multimodales Prüflabor](SupplierRisk_Multimodales_Prueflabor.html) – Regelprüfung, Belegkontrolle, Gegenprüfung
 - [SupplierRisk: Hinweise und Prüfgrenzen](SupplierRisk_Multimodales_Prueflabor_Anleitung.md) – Dokumentation zum Prüflabor
