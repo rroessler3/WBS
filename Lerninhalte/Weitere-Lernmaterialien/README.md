@@ -1,17 +1,16 @@
 # Weitere Lernmaterialien
 
-Gemeinsamer Ablageordner für ergänzende Lernunterlagen des KI-Manager-Kurses.
+Aktualisierte Lernfassung zum Unterricht vom 21.12.2026. Nur freigegebene Lernmaterialien; keine Originaltranskripte oder privaten Daten.
 
-Hier können berechtigte Mitarbeitende Dateien ergänzen – zum Beispiel PDFs, Word-Dokumente, Tabellen, Bilder, Übungen und eigene Zusammenfassungen. Bitte nur Materialien ablegen, die zur Weitergabe freigegeben sind.
+- [Master-Skript (PDF)](KI-Manager_Master-Skript_Abschlussfassung.pdf) – 34 Seiten · 16 Schaubilder · inklusive Unterricht vom 21.12.2026
+- [Master-Skript (Word)](KI-Manager_Master-Skript_Abschlussfassung.docx) – Bearbeitbare Lernfassung
+- [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html) – Daten aufbereiten und Methoden bewerten
+- [Neuronale Netze](WBS_Deep_Learning_Labor.html) – Netz trainieren und Modellqualität prüfen
+- [Testlabor-Anleitung](Testlabor_Anleitung.html) – Versuche Schritt für Schritt
+- [SupplierRisk: Multimodales Prüflabor](SupplierRisk_Multimodales_Prueflabor.html) – Regelprüfung, Belegkontrolle, Gegenprüfung
+- [SupplierRisk: Hinweise und Prüfgrenzen](SupplierRisk_Multimodales_Prueflabor_Anleitung.md) – Dokumentation zum Prüflabor
+- [Homepage-Erstellung einfacher Leitfaden](Homepage-Erstellung_einfacher_Leitfaden.pdf) – Schritt für Schritt eine kostenfreie Homepage erstellen
 
-## Dateien hinzufügen
+[Übersicht](index.html) · [Lernportal bei Lima](https://quattro-wbs.4lima.de/lernportal/)
 
-1. Diesen Ordner in GitHub öffnen.
-2. **Add file** → **Upload files** auswählen.
-3. Datei auswählen und mit **Commit changes** speichern.
-
-Nur Personen mit Schreibrechten können Dateien hinzufügen. Andere können öffentlich freigegebene Materialien lesen oder herunterladen.
-
-[Zurück zum Master-Skript und Lernbereich](../README.md)
-
-Hinweis: Dieser GitHub-Ordner ist eine Dateiablage. Hochgeladene Dateien erscheinen nicht automatisch auf dem separaten Lima-City-Lernportal. Private Vault-Daten und nicht freigegebene Originalunterlagen gehören nicht hierher.
+Neue Unterrichtsinhalte werden im Master-Skript ergänzt; die freigegebene Version wird auf GitHub und Lima aktualisiert. GitHub-Uploads erscheinen erst nach Aktualisierung auf Lima.

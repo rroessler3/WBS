@@ -1,20 +1,10 @@
 # Öffentlicher Lernbereich – KI-Manager
 
-Hier findest du das gemeinsame Lernskript für den WBS-Kurs. Die Dokumente sind ohne ChatGPT-Anmeldung erreichbar.
+Aktualisierte Lernfassung: 21.12.2026, 34 Seiten, 16 Schaubilder. Der Unterrichtsüberblick vom Montag wurde in H und I eingearbeitet.
 
-## Master-Skript
+- [Master-Skript PDF](KI-Manager_Master-Skript_Abschlussfassung.pdf)
+- [Master-Skript Word](KI-Manager_Master-Skript_Abschlussfassung.docx)
+- [Weitere Lernmaterialien – gemeinsamer Ablageordner](Weitere-Lernmaterialien/)
+- [Lima-Lernportal](https://quattro-wbs.4lima.de/lernportal/)
 
-| Fassung | Verwendung |
-| --- | --- |
-| **[PDF – Master-Skript lesen](KI-Manager_Master-Skript_Abschlussfassung.pdf)** | 27 Seiten, 16 Schaubilder, Fachbegriffe, neuronale Netze, Hausaufgabe und Prüfungscheck |
-| [Word – Master-Skript herunterladen](KI-Manager_Master-Skript_Abschlussfassung.docx) | Zum Bearbeiten und für eigene Notizen |
-
-**Direktlink zum Weitergeben:** [Master-Skript PDF](https://github.com/rroessler3/WBS/blob/main/Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
-
-## Weitere Materialien
-
-[Weitere Lernmaterialien – gemeinsamer Ablageordner](Weitere-Lernmaterialien/)
-
-[Zur WBS-Startseite und den Lernlaboren](../README.md)
-
-Öffentlich lesbar; private Originaltranskripte und Vault-Dateien gehören nicht in diesen Bereich.
+[Zur WBS-Startseite](../README.md)

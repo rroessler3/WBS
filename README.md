@@ -2,18 +2,18 @@
 
 ## Öffentlicher Lernbereich – KI-Manager
 
-Dieser Bereich ist für alle Kursteilnehmenden frei lesbar. Eine ChatGPT-Anmeldung ist nicht erforderlich.
+**[Lima-Lernportal öffnen](https://quattro-wbs.4lima.de/lernportal/)**
 
-- **[Master-Skript lesen (PDF)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)** – visuelle Abschlussfassung
-- [Master-Skript herunterladen (Word)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.docx)
-- [Alle Lernunterlagen öffnen](Lerninhalte/)
+- [Master-Skript PDF (34 Seiten, 16 Schaubilder, Unterricht vom 21.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
+- [Master-Skript Word](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.docx)
+- [Weitere Lernmaterialien – alle Labore und Leitfäden](Lerninhalte/Weitere-Lernmaterialien/)
 
 ### Interaktive Lernlabore
 
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html)
 - [Neuronales Lernlabor](WBS_Deep_Learning_Labor.html)
 - [Testlabor-Anleitung](Testlabor_Anleitung.html)
+- [SupplierRisk: Multimodales Prüflabor](Lerninhalte/Weitere-Lernmaterialien/SupplierRisk_Multimodales_Prueflabor.html)
+- [Homepage-Erstellung einfacher Leitfaden](Lerninhalte/Weitere-Lernmaterialien/Homepage-Erstellung_einfacher_Leitfaden.pdf)
 
-Die HTML-Dateien können heruntergeladen und im Browser geöffnet werden. In jedem Labor führt ein Link zur aktuellen PDF-Fassung des Master-Skripts.
-
-Lesen und Herunterladen sind öffentlich; Schreibrechte bleiben auf berechtigte Mitarbeitende beschränkt.
+Öffentlich lesbar; Schreibrechte nur für berechtigte Mitarbeitende. Keine privaten Originaltranskripte oder Vault-Dateien.
