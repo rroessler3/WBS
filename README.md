@@ -12,6 +12,7 @@
 
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html)
 - [Neuronales Lernlabor](WBS_Deep_Learning_Labor.html)
+- [Clustering-Lernlabor: k-Means, DBSCAN und PCA](Lerninhalte/Weitere-Lernmaterialien/WBS_Clustering_Lernlabor.html)
 - [Testlabor-Anleitung](Testlabor_Anleitung.html)
 - [SupplierRisk: Multimodales Prüflabor](Lerninhalte/Weitere-Lernmaterialien/SupplierRisk_Multimodales_Prueflabor.html)
 - [Homepage-Erstellung einfacher Leitfaden](Lerninhalte/Weitere-Lernmaterialien/Homepage-Erstellung_einfacher_Leitfaden.pdf)
