@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clustering-Labor – k-Means, DBSCAN und PCA</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f2;--paper:#fff;--ink:#16313b;--muted:#586d75;--line:#d3dfe2;--teal:#086f73;--accent:#feefcf;--blue:#2978a0;--shadow:0 12px 35px #12333b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e29b1f;outline-offset:3px}
+header{background:#12333d;color:#fff;padding:19px 0}.wrap{max-width:1480px;padding:0 24px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top strong{font-size:17px;font-weight:650}.top a{color:#d2e6e9;text-decoration:none}
+main{padding:33px 0 56px}.lead{max-width:850px;margin-bottom:22px}h1{font-size:clamp(28px,4.2vw,45px);line-height:1.13;letter-spacing:-.04em;margin:0 0 12px}p{margin:0 0 12px}.lead p,.small{color:var(--muted)}
+.controls{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:16px;align-items:end;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}select,button{padding:9px 13px;border-radius:8px;border:1px solid #b5c7cc;background:white;color:var(--ink)}select{width:100%}button.primary{color:#fff;background:var(--teal);border-color:var(--teal);font-weight:650}button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:default}input[type=range]{width:100%;accent-color:var(--teal);display:block}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.panel{display:flex;flex-direction:column;min-width:0;background:white;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panelhead{padding:18px 18px 0}.panelhead h2{margin:0 0 4px;font-size:23px;letter-spacing:-.02em}.panelhead p{font-size:14px;color:var(--muted);min-height:44px}.plot{padding:10px 10px 0}.plot canvas{display:block;width:100%;height:auto;aspect-ratio:1.15;background:#f8faf9;border:1px solid #e2e8e8;border-radius:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}.stats div{padding:9px 10px;border-radius:7px;background:#edf5f4}.stats b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:#49646c}.settings{padding:18px;display:grid;gap:13px}.setting-value{float:right;font-weight:600;color:var(--teal)}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.buttonrow>*{flex:1;min-width:90px}.note{font-size:13px;color:var(--muted);margin:0}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:10px 18px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}.info{margin-top:24px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px}.info h2{font-size:21px;margin:0 0 10px}.lesson{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.lesson h3{margin:0 0 5px;font-size:16px}.lesson p{font-size:14px;color:var(--muted)}.variance{display:grid;gap:6px}.bar{height:8px;background:#e6edef;border-radius:10px;overflow:hidden}.bar>span{display:block;height:100%;background:#14878b}.variance label{font-size:12px;margin:0}.status{background:#e8f3f2;margin:0 0 16px;padding:10px 13px;border-radius:8px;font-size:14px;color:#28575b}.foot{padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:1050px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.panel:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:start}.panel:last-child .panelhead,.panel:last-child .stats,.panel:last-child .legend{grid-column:1/-1}.panel:last-child .plot{grid-column:1;grid-row:3}.panel:last-child .settings{grid-column:2;grid-row:3}.controls{grid-template-columns:1fr 1fr}.lesson{gap:12px}}
+@media(max-width:700px){.wrap{padding:0 15px}.panels,.lesson,.controls{grid-template-columns:1fr}.panel:last-child{grid-column:auto;display:flex}.panelhead p{min-height:0}.controls{gap:10px}main{padding-top:25px}.top{align-items:flex-start}.top a{font-size:13px}}
+</style></head>
+<body><header><div class="wrap top"><strong>WBS · KI-Manager · Lernlabor</strong><a href="./">Weitere Lernmaterialien</a></div></header>
+<main><div class="wrap">
+<div class="lead"><h1>Clustering und Datenreduktion</h1><p>Vergleiche, wie k-Means und DBSCAN dieselben Punkte gruppieren. Untersuche anschließend mit PCA, wie drei Messmerkmale auf zwei neue Achsen reduziert werden.</p></div>
+<section class="controls" aria-label="Gemeinsame Übungsdaten">
+<div><label for="scenario">Datenverteilung</label><select id="scenario"><option value="blobs">Drei kompakte Gruppen</option><option value="moons">Zwei Halbmonde</option><option value="rings">Zwei konzentrische Ringe</option><option value="density">Gruppen unterschiedlicher Dichte</option></select></div>
+<div><label for="noise">Ausreißer <span class="setting-value" id="noiseValue">8</span></label><input id="noise" type="range" min="0" max="25" value="8" step="1"></div>
+<button id="newData" class="primary">Neue Punkte</button><button id="reset">Zurücksetzen</button>
+</section>
+<div class="status" id="dataStatus" role="status">Übungsdaten werden berechnet.</div>
+<div class="panels">
+<section class="panel" aria-labelledby="kmTitle"><div class="panelhead"><h2 id="kmTitle">k-Means</h2><p>Ordnet jeden Punkt dem nächsten rechnerischen Gruppenmittelpunkt zu.</p></div><div class="plot"><canvas id="kmCanvas" width="520" height="451" role="img" aria-label="Streudiagramm mit k-Means-Gruppen und Zentren"></canvas></div><div class="legend"><span><i style="background:#21838a"></i>Cluster</span><span>✚ Zentren</span></div><div class="stats"><div><b id="kmIterations">0</b><span>Iterationen</span></div><div><b id="kmLoss">–</b><span>Summe quadrierter Distanzen</span></div></div><div class="settings"><div><label for="k">Anzahl Gruppen k <span class="setting-value" id="kValue">3</span></label><input id="k" type="range" min="2" max="7" step="1" value="3"></div><div class="buttonrow"><button id="kmStep">Ein Schritt</button><button class="primary" id="kmRun">Bis stabil</button><button id="kmReset">Neu starten</button></div><p class="note" id="kmState">Wähle die Gruppenanzahl. Ein Schritt berechnet neue Zentren.</p></div></section>
+<section class="panel" aria-labelledby="dbTitle"><div class="panelhead"><h2 id="dbTitle">DBSCAN</h2><p>Findet dichte Nachbarschaften. Isolierte Punkte können Rauschen bleiben.</p></div><div class="plot"><canvas id="dbCanvas" width="520" height="451" role="img" aria-label="Streudiagramm mit DBSCAN-Clustern und Rauschen"></canvas></div><div class="legend"><span><i style="background:#21838a"></i>Cluster</span><span><i style="background:#7f8e93"></i>Rauschen</span></div><div class="stats"><div><b id="dbClusters">0</b><span>Cluster gefunden</span></div><div><b id="dbNoise">0</b><span>Rauschpunkte</span></div></div><div class="settings"><div><label for="eps">Nachbarschaftsabstand ε <span class="setting-value" id="epsValue">0,65</span></label><input id="eps" type="range" min="0.15" max="2.5" step="0.05" value="0.65"></div><div><label for="minpts">Min. Punkte (inkl. Mittelpunkt) <span class="setting-value" id="minptsValue">5</span></label><input id="minpts" type="range" min="2" max="15" step="1" value="5"></div><p class="note">Ändere die Regler: Die Gruppen werden sofort neu berechnet. ε gilt in den Einheiten der dargestellten x/y-Daten.</p></div></section>
+<section class="panel" aria-labelledby="pcaTitle"><div class="panelhead"><h2 id="pcaTitle">PCA</h2><p>Projiziert drei Messmerkmale auf die zwei Richtungen mit der größten Streuung.</p></div><div class="plot"><canvas id="pcaCanvas" width="520" height="451" role="img" aria-label="Streudiagramm der ersten zwei Hauptkomponenten nach PCA"></canvas></div><div class="legend"><span><i style="background:#21838a"></i>K-Means-Farben zur Orientierung</span></div><div class="stats"><div><b id="pcaRetained">–</b><span>Varianz in PC1 + PC2</span></div><div><b>3 → 2</b><span>Merkmale → Komponenten</span></div></div><div class="settings"><div><label for="scaleZ">Skalierung des 3. Merkmals <span class="setting-value" id="scaleZValue">3×</span></label><input id="scaleZ" type="range" min="1" max="12" value="3" step="1"></div><div><label><input type="checkbox" id="standardize" checked> Merkmale standardisieren</label></div><div class="variance" id="varianceBars"></div><p class="note">PCA bildet selbst keine Cluster. Die Farben stammen aus k-Means auf x/y; PCA verwendet x, y und das künstliche dritte Merkmal.</p></div></section>
+</div>
+<section class="info"><h2>Deine drei Versuche</h2><div class="lesson"><div><h3>1. Kompakte Gruppen</h3><p>Wähle drei Gruppen und starte k-Means. Ändere k auf 2 oder 5 und vergleiche die Zuordnung. Eine kleinere Distanzsumme allein beweist keine bessere fachliche Gruppierung.</p></div><div><h3>2. Halbmonde und Rauschen</h3><p>Wähle Halbmonde und erhöhe die Ausreißer. Suche DBSCAN-Einstellungen, bei denen beide Gruppen erkennbar bleiben. Zu großes ε kann Gruppen verbinden.</p></div><div><h3>3. Unterschiedliche Maßeinheiten</h3><p>Ändere die Skalierung des dritten Merkmals und vergleiche PCA mit und ohne Standardisierung. Prüfe, wie sich Varianzanteile und Punkte verändern.</p></div></div><p class="note">Die vollständig synthetischen Punkte sind ein Lernbeispiel. Die Cluster sind keine nachgewiesenen Risiken oder Klassen. Es werden keine Daten übertragen und keine externen Bibliotheken benötigt.</p></section>
+<div class="foot">WBS · Unterrichtsübung · Stand 21.12.2026 · Berechnung lokal im Browser</div>
+</div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const palette=['#087e8b','#e47b28','#6653b5','#b84571','#447e3c','#2563a6','#a38b14'];
+const noiseColor='#9aa8ab'; const nBase=144;
+let seed=2126, points=[], centers=[], assignments=[], iterations=0, converged=false;
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function normal(r){return Math.sqrt(-2*Math.log(Math.max(r(),1e-10)))*Math.cos(2*Math.PI*r())}
+function dist2(a,b){return (a[0]-b[0])**2+(a[1]-b[1])**2}
+function createData(scenario,noise,seed){
+ const r=rng(seed),p=[];
+ for(let i=0;i<nBase;i++){let x,y,g;
+  if(scenario==='blobs'){g=i%3;const c=[[-2.8,-1.7],[2.8,-.9],[.1,2.7]][g];x=c[0]+normal(r)*.55;y=c[1]+normal(r)*.55}
+  else if(scenario==='moons'){g=i%2;const a=r()*Math.PI;x=(g?1-Math.cos(a):Math.cos(a))*2.5-1.25;y=(g?.45-Math.sin(a):Math.sin(a))*2.5-.55;x+=normal(r)*.12;y+=normal(r)*.12}
+  else if(scenario==='rings'){g=i%2;const a=r()*2*Math.PI,rad=(g?3.4:1.5)+normal(r)*.09;x=rad*Math.cos(a);y=rad*Math.sin(a)}
+  else{g=i%3;const c=[[-3,-1.5],[1.8,-1],[.3,2.5]][g],sig=[.25,.78,.45][g];x=c[0]+normal(r)*sig;y=c[1]+normal(r)*sig}
+  p.push([x,y,.75*x+.45*y+normal(r)*.75])
+ }
+ for(let i=0;i<noise;i++){const x=(r()-.5)*9.4,y=(r()-.5)*9.4;p.push([x,y,.75*x+.45*y+normal(r)*.75])}return p
+}
+function initCenters(data,k){const picks=[data[Math.floor(data.length/3)].slice(0,2)];while(picks.length<k){let best=-1,idx=0;data.forEach((p,i)=>{const d=Math.min(...picks.map(c=>dist2(p,c)));if(d>best){best=d;idx=i}});picks.push(data[idx].slice(0,2))}return picks}
+function assign(data,c){return data.map(p=>{let best=Infinity,j=0;for(let i=0;i<c.length;i++){const d=dist2(p,c[i]);if(d<best){best=d;j=i}}return j})}
+function iterate(data,c){const a=assign(data,c),k=c.length,s=Array.from({length:k},()=>[0,0,0]);data.forEach((p,i)=>{const v=s[a[i]];v[0]+=p[0];v[1]+=p[1];v[2]++});const next=s.map((v,i)=>v[2]?[v[0]/v[2],v[1]/v[2]]:c[i].slice());return {centers:next,stable:next.every((v,i)=>dist2(v,c[i])<1e-12)}}
+function dbscan(data,eps,minPts){
+ const n=data.length,labels=Array(n).fill(-2),visited=Array(n).fill(false),e2=eps*eps;
+ const near=data.map(p=>data.reduce((acc,q,i)=>{if(dist2(p,q)<=e2)acc.push(i);return acc},[]));let c=0;
+ for(let i=0;i<n;i++){if(visited[i])continue;visited[i]=true;const ns=near[i];if(ns.length<minPts){labels[i]=-1;continue}labels[i]=c;const queue=ns.slice(),queued=new Set(queue);for(let q=0;q<queue.length;q++){const j=queue[q];if(!visited[j]){visited[j]=true;if(near[j].length>=minPts){for(const z of near[j])if(!queued.has(z)){queued.add(z);queue.push(z)}}}if(labels[j]<0)labels[j]=c}c++}return{labels,clusters:c,noise:labels.filter(x=>x===-1).length}
+}
+function pca(data,standardize){
+ const n=data.length;const means=[0,1,2].map(j=>data.reduce((s,p)=>s+p[j],0)/n);
+ const sd=means.map((m,j)=>Math.sqrt(data.reduce((s,p)=>s+(p[j]-m)**2,0)/Math.max(1,n-1))||1);
+ const centered=data.map(p=>p.map((x,j)=>(x-means[j])/(standardize?sd[j]:1)));
+ const A=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>centered.reduce((s,p)=>s+p[i]*p[j],0)/Math.max(1,n-1)));
+ const V=[[1,0,0],[0,1,0],[0,0,1]];
+ for(let iter=0;iter<60;iter++){let p=0,q=1,best=0;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(Math.abs(A[i][j])>best){best=Math.abs(A[i][j]);p=i;q=j}if(best<1e-12)break;
+ const phi=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(phi),s=Math.sin(phi),app=A[p][p],aqq=A[q][q],apq=A[p][q];
+ for(let k=0;k<3;k++)if(k!==p&&k!==q){const a=A[k][p],b=A[k][q];A[k][p]=A[p][k]=c*a-s*b;A[k][q]=A[q][k]=s*a+c*b}
+ A[p][p]=c*c*app-2*s*c*apq+s*s*aqq;A[q][q]=s*s*app+2*s*c*apq+c*c*aqq;A[p][q]=A[q][p]=0;
+ for(let k=0;k<3;k++){const a=V[k][p],b=V[k][q];V[k][p]=c*a-s*b;V[k][q]=s*a+c*b}
+ }
+ const order=[0,1,2].sort((a,b)=>A[b][b]-A[a][a]),eigen=order.map(i=>Math.max(0,A[i][i])),total=eigen.reduce((s,x)=>s+x,0)||1;
+ const scores=centered.map(v=>order.slice(0,2).map(i=>v.reduce((s,x,j)=>s+x*V[j][i],0)));
+ return {scores,ratios:eigen.map(x=>x/total),eigen,loadings:order.map(i=>V.map(row=>row[i]))}
+}
+function format(v,d=0){return v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function plot(id,data,labels,axisX,axisY,marks=[]){
+ const canvas=$(id),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,m={l:52,r:17,t:18,b:43},aw=W-m.l-m.r,ah=H-m.t-m.b;
+ const all=data.concat(marks);let xa=Math.min(...all.map(x=>x[0])),xb=Math.max(...all.map(x=>x[0])),ya=Math.min(...all.map(x=>x[1])),yb=Math.max(...all.map(x=>x[1]));
+ let rx=Math.max(.5,xb-xa),ry=Math.max(.5,yb-ya),s=Math.max(rx/aw,ry/ah)*1.13;
+ const mx=(xa+xb)/2,my=(ya+yb)/2;xa=mx-s*aw/2;xb=mx+s*aw/2;ya=my-s*ah/2;yb=my+s*ah/2;
+ const X=x=>m.l+(x-xa)/(xb-xa)*aw,Y=y=>m.t+(yb-y)/(yb-ya)*ah;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8faf9';ctx.fillRect(0,0,W,H);ctx.font='12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let i=0;i<=5;i++){const xx=xa+(xb-xa)*i/5,x=X(xx);ctx.strokeStyle='#dbe4e4';ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,H-m.b);ctx.stroke();ctx.fillStyle='#5e737a';ctx.fillText(format(xx,1),x,H-m.b+12)}
+ for(let i=0;i<=5;i++){const yy=ya+(yb-ya)*i/5,y=Y(yy);ctx.strokeStyle='#dbe4e4';ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(W-m.r,y);ctx.stroke();ctx.textAlign='right';ctx.fillStyle='#5e737a';ctx.fillText(format(yy,1),m.l-6,y)}
+ ctx.strokeStyle='#7d969c';ctx.strokeRect(m.l,m.t,aw,ah);ctx.fillStyle='#314d55';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(axisX,m.l+aw/2,H-9);ctx.save();ctx.translate(11,m.t+ah/2);ctx.rotate(-Math.PI/2);ctx.fillText(axisY,0,0);ctx.restore();
+ data.forEach((p,i)=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),labels[i]<0?3.5:4.7,0,Math.PI*2);ctx.fillStyle=labels[i]<0?noiseColor:palette[labels[i]%palette.length];ctx.globalAlpha=labels[i]<0?.72:.88;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.lineWidth=.85;ctx.stroke()});
+ marks.forEach((v,i)=>{const x=X(v[0]),y=Y(v[1]);ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.moveTo(x,y-8);ctx.lineTo(x,y+8);ctx.stroke();ctx.strokeStyle=palette[i%palette.length];ctx.lineWidth=3.5;ctx.stroke()});
+}
+function startKm(){centers=initCenters(points,Number($('k').value));assignments=assign(points,centers);iterations=0;converged=false}
+function stepKm(){if(converged)return;const r=iterate(points,centers);centers=r.centers;converged=r.stable;iterations++;assignments=assign(points,centers)}
+function drawKm(){plot('kmCanvas',points,assignments,'Merkmal x','Merkmal y',centers);$('kmIterations').textContent=iterations;$('kmLoss').textContent=format(points.reduce((sum,p,i)=>sum+dist2(p,centers[assignments[i]]),0),1);$('kmState').textContent=converged?'Zentren stabil: Algorithmus konvergiert.':'Ein Schritt: Punkte zuordnen und Zentren neu berechnen.';$('kmStep').disabled=converged;$('kmRun').disabled=converged}
+function drawDb(){const r=dbscan(points,Number($('eps').value),Number($('minpts').value));plot('dbCanvas',points,r.labels,'Merkmal x','Merkmal y');$('dbClusters').textContent=r.clusters;$('dbNoise').textContent=r.noise}
+function drawPca(){const scale=Number($('scaleZ').value),r=pca(points.map(p=>[p[0],p[1],p[2]*scale]),$('standardize').checked);plot('pcaCanvas',r.scores,assignments,'PC1','PC2');$('pcaRetained').textContent=format((r.ratios[0]+r.ratios[1])*100,1)+' %';$('varianceBars').replaceChildren();r.ratios.forEach((v,i)=>{const label=document.createElement('label');label.textContent='PC'+(i+1)+' · '+format(v*100,1)+' %';const bar=document.createElement('div');bar.className='bar';const span=document.createElement('span');span.style.width=(v*100)+'%';bar.append(span);$('varianceBars').append(label,bar)})}
+function updateLabels(){$('noiseValue').textContent=$('noise').value;$('kValue').textContent=$('k').value;$('epsValue').textContent=format(Number($('eps').value),2);$('minptsValue').textContent=$('minpts').value;$('scaleZValue').textContent=$('scaleZ').value+'×'}
+function regenerate(){points=createData($('scenario').value,Number($('noise').value),seed);startKm();updateLabels();drawKm();drawDb();drawPca();$('dataStatus').textContent=points.length+' künstliche Datenpunkte · '+nBase+' reguläre Punkte · '+$('noise').value+' künstlich hinzugefügte Ausreißer · gleicher x/y-Datensatz für beide Clustering-Verfahren'}
+$('scenario').onchange=regenerate;$('noise').oninput=regenerate;$('newData').onclick=()=>{seed++;regenerate()};$('reset').onclick=()=>{seed=2126;$('scenario').value='blobs';$('noise').value=8;$('k').value=3;$('eps').value=.65;$('minpts').value=5;$('scaleZ').value=3;$('standardize').checked=true;regenerate()};
+$('k').oninput=()=>{updateLabels();startKm();drawKm();drawPca()};$('kmStep').onclick=()=>{stepKm();drawKm();drawPca()};$('kmRun').onclick=()=>{for(let i=0;i<100&&!converged;i++)stepKm();drawKm();drawPca();if(!converged)$('kmState').textContent='100 weitere Iterationen abgeschlossen; Zentren noch nicht stabil.'};$('kmReset').onclick=()=>{startKm();drawKm();drawPca()};
+$('eps').oninput=$('minpts').oninput=()=>{updateLabels();drawDb()};$('scaleZ').oninput=$('standardize').onchange=()=>{updateLabels();drawPca()};
+regenerate();
+</script></body></html>
