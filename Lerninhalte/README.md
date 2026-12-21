@@ -11,6 +11,10 @@ Hier findest du das gemeinsame Lernskript für den WBS-Kurs. Die Dokumente sind 
 
 **Direktlink zum Weitergeben:** [Master-Skript PDF](https://github.com/rroessler3/WBS/blob/main/Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
 
+## Weitere Materialien
+
+[Weitere Lernmaterialien – gemeinsamer Ablageordner](Weitere-Lernmaterialien/)
+
 [Zur WBS-Startseite und den Lernlaboren](../README.md)
 
 Öffentlich lesbar; private Originaltranskripte und Vault-Dateien gehören nicht in diesen Bereich.
