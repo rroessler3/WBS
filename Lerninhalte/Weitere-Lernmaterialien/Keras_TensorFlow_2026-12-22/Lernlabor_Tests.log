@@ -1,0 +1,20 @@
+✔ Embedded data equals original actual results and all histories (3.815999ms)
+✔ Initial state and data split clicks (1.385798ms)
+✔ Sidebar and next/back navigation (7.324825ms)
+✔ Network layers and activation controls (4.203011ms)
+✔ All run presets and checkpoint values (12.947204ms)
+✔ Epoch slider and metric switch use real history values (9.396997ms)
+✔ Playback start pause and end (6.366158ms)
+✔ Evaluation metrics and confusion matrix (13.144625ms)
+✔ JSON export handler constructs correct Blob (1.463803ms)
+✔ Hyperparameter matching, no fake metrics, exact steps and reset (6.174946ms)
+✔ Copy buttons (1.900629ms)
+✔ Quiz grades correct, missing and wrong answers and resets (3.906133ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.520247

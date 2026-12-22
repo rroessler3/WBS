@@ -1,6 +1,10 @@
 # TensorFlow und Keras – Lernskript und Praxislabor
 KI-Manager · 22.12.2026
 
+## Interaktives Lernlabor
+
+**[Keras_TensorFlow_Lernlabor.html](Keras_TensorFlow_Lernlabor.html)** – sieben klickbare Lernschritte, integrierter Ratgeber, echte Trainingskurven, Hyperparameter, Confusion Matrix und Selbsttest. Über *Download raw file* speichern und lokal in Chrome/Edge öffnen, nicht in der GitHub-Quellcode-Ansicht. Kein Live-Training im Browser, keine Installation nötig. [Prüfprotokoll (12/12 automatisierte Checks; Browserprüfung noch offen)](Lernlabor_Testprotokoll.md).
+
 ## Unterrichtsmaterial
 - [Lernskript als PDF (8 Seiten)](KI-Manager_Keras_TensorFlow_Skript.pdf)
 - [Lernskript als Word-Dokument](KI-Manager_Keras_TensorFlow_Skript.docx)

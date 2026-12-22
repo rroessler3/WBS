@@ -11,6 +11,7 @@
 
 ### Interaktive Lernlabore
 
+- [TensorFlow & Keras – interaktives Lernlabor mit Ratgeber](Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html)
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html)
 - [Neuronales Lernlabor](WBS_Deep_Learning_Labor.html)
 - [Clustering-Lernlabor: k-Means, DBSCAN und PCA](Lerninhalte/Weitere-Lernmaterialien/WBS_Clustering_Lernlabor.html)
