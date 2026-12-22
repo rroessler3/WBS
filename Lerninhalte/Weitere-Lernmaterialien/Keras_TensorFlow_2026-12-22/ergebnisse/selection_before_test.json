@@ -1,0 +1,30 @@
+{
+  "selected": "B_LearningRate",
+  "criterion": "minimum val_loss (predefined)",
+  "candidates": [
+    {
+      "name": "A_Basis",
+      "best_epoch": 25,
+      "best_val_loss": 0.19464662671089172,
+      "checkpoint_sha256": "4623db237c153a96d21ab32f140100107ec961aa5a024c1dccfa405f3e10b6bf"
+    },
+    {
+      "name": "B_LearningRate",
+      "best_epoch": 14,
+      "best_val_loss": 0.1501656174659729,
+      "checkpoint_sha256": "0d23ec3ef853d62c9f298bf5f38c82f0110a3cc4ee80fd97c5a676eb20675b32"
+    },
+    {
+      "name": "C_Batch",
+      "best_epoch": 25,
+      "best_val_loss": 0.22026841342449188,
+      "checkpoint_sha256": "19696da0889419a4f7a06de87e99c7f0eed5075d04131057f35e7b9e6dbf117f"
+    },
+    {
+      "name": "D_Epochen",
+      "best_epoch": 60,
+      "best_val_loss": 0.17549295723438263,
+      "checkpoint_sha256": "c2defd3cb2c8b5a768cc735a3af7e459b68ceed716652b2be12c42ac9abba9b7"
+    }
+  ]
+}

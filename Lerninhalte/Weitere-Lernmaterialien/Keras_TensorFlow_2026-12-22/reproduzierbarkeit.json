@@ -1,0 +1,48 @@
+{
+  "scope": "Same host, same versions, same seed; second run with explicit shuffle=False (tf.data shuffles training); no new tuning; test only repeated to check reproducibility",
+  "same_dataset": true,
+  "same_split": true,
+  "same_selection": true,
+  "runs": [
+    {
+      "name": "A_Basis",
+      "identical_initial_weights": true,
+      "same_best_epoch": true,
+      "max_epoch_metric_abs_diff": 0.0,
+      "max_test_metric_abs_diff": 0.0,
+      "same_confusion_matrix": true,
+      "initial_fit_seconds": 3.109537403000104,
+      "repeat_fit_seconds": 3.8618661609998526
+    },
+    {
+      "name": "B_LearningRate",
+      "identical_initial_weights": true,
+      "same_best_epoch": true,
+      "max_epoch_metric_abs_diff": 0.0,
+      "max_test_metric_abs_diff": 0.0,
+      "same_confusion_matrix": true,
+      "initial_fit_seconds": 3.2975333659996977,
+      "repeat_fit_seconds": 2.9031570580000334
+    },
+    {
+      "name": "C_Batch",
+      "identical_initial_weights": true,
+      "same_best_epoch": true,
+      "max_epoch_metric_abs_diff": 0.0,
+      "max_test_metric_abs_diff": 0.0,
+      "same_confusion_matrix": true,
+      "initial_fit_seconds": 2.6670714040001258,
+      "repeat_fit_seconds": 2.8259015229996294
+    },
+    {
+      "name": "D_Epochen",
+      "identical_initial_weights": true,
+      "same_best_epoch": true,
+      "max_epoch_metric_abs_diff": 0.0,
+      "max_test_metric_abs_diff": 0.0,
+      "same_confusion_matrix": true,
+      "initial_fit_seconds": 6.5241669180004465,
+      "repeat_fit_seconds": 5.996871542000008
+    }
+  ]
+}

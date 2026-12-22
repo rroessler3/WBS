@@ -7,6 +7,7 @@
 - [Master-Skript PDF (34 Seiten, 16 Schaubilder, Unterricht vom 21.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
 - [Master-Skript Word](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.docx)
 - [Weitere Lernmaterialien – alle Labore und Leitfäden](Lerninhalte/Weitere-Lernmaterialien/)
+- [TensorFlow und Keras – Lernskript und Praxislabor (22.12.2026)](Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/)
 
 ### Interaktive Lernlabore
 

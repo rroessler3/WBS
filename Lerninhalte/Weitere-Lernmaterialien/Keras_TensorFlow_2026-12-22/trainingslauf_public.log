@@ -1,0 +1,11 @@
+<venv>/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+A_Basis: 3.11s, best epoch 25, val_loss 0.194647
+B_LearningRate: 3.30s, best epoch 14, val_loss 0.150166
+C_Batch: 2.67s, best epoch 25, val_loss 0.220268
+D_Epochen: 6.52s, best epoch 60, val_loss 0.175493
+A_Basis test: accuracy 0.9083, recall 0.7661, F1 0.8120
+B_LearningRate test: accuracy 0.9313, recall 0.8871, F1 0.8696
+C_Batch test: accuracy 0.8938, recall 0.7177, F1 0.7773
+D_Epochen test: accuracy 0.9313, recall 0.8306, F1 0.8619
+Selected solely by validation: B_LearningRate
