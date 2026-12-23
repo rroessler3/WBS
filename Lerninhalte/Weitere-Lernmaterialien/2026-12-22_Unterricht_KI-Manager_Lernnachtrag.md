@@ -2,13 +2,13 @@
 
 **Konsolidierte Lernfassung · Stand 23.12.2026 · Ergänzung J zum Master-Skript**
 
-Dieses Handout verbindet die Unterrichtsschwerpunkte beider Tage mit den Kapiteln 1–17 und Ergänzungen A–I des bisherigen Master-Skripts. Es ist eine eigenständig formulierte Lernhilfe, kein Originalmitschnitt und kein offizieller Prüfungsfragenkatalog.
+Dieses Handout verbindet die Unterrichtsschwerpunkte beider Tage mit den Kapiteln 1–17 und Ergänzungen A–I des Master-Skripts; die vorliegende Ergänzung J ist dort inzwischen vollständig integriert. Es ist eine eigenständig formulierte Lernhilfe, kein Originalmitschnitt und kein offizieller Prüfungsfragenkatalog.
 
 **Lernziel:** Begriffe erklären, Zusammenhänge verstehen, eine Methode für einen konkreten Use Case auswählen und ihre Eignung nachvollziehbar prüfen. Es geht nicht primär darum, ein Modell selbst programmieren zu können.
 
-- [Master-Skript (PDF, Grundlagen und Ergänzungen A–I)](KI-Manager_Master-Skript_Abschlussfassung.pdf)
+- [Master-Skript (PDF, Ergänzungen A–J)](KI-Manager_Master-Skript_Abschlussfassung.pdf)
 - [Master-Skript (Word)](KI-Manager_Master-Skript_Abschlussfassung.docx)
-- [Keras-/TensorFlow-Skript](Keras_TensorFlow_2026-12-22/KI-Manager_Keras_TensorFlow_Skript.md)
+- [Keras-/TensorFlow-Skript](https://github.com/rroessler3/WBS/blob/main/Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/KI-Manager_Keras_TensorFlow_Skript.md)
 - [Keras-/TensorFlow-Lernlabor](Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html)
 - [Weitere Lernmaterialien und Labore](README.md)
 
@@ -126,7 +126,7 @@ Weitere Methoden: Cross-Validation für Modellwahl bei geeigneter Datenlage, A/B
 
 Typischer Ablauf im Keras-Umfeld (schematisch): Daten vorbereiten → Modell und Layer definieren → compile (Loss, Optimizer, Metrics konfigurieren) → fit (Training) → evaluate (Auswertung) → predict (Inferenz) → Modell und Metadaten speichern. Versionen, Seeds, Datenaufteilung und Rechenumgebung dokumentieren. Zufallsseeds allein garantieren keine bitgenaue Reproduzierbarkeit auf jeder Hardware.
 
-Vertiefung: Im [Keras-Lernlabor](Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html) können Basisversuch, Lernrate, Batch-Größe und Epochen verglichen werden. Gespeicherte Resultate und Versuchsdokumentation sind im [Laborordner](Keras_TensorFlow_2026-12-22/) zu finden. Resultate eines Lernversuchs dürfen nicht als Beleg für die Qualität eines anderen Produktionssystems ausgegeben werden.
+Vertiefung: Im [Keras-Lernlabor](Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html) können Basisversuch, Lernrate, Batch-Größe und Epochen verglichen werden. Gespeicherte Resultate und Versuchsdokumentation sind im [Laborordner](https://github.com/rroessler3/WBS/tree/main/Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/) zu finden. Resultate eines Lernversuchs dürfen nicht als Beleg für die Qualität eines anderen Produktionssystems ausgegeben werden.
 
 ## 6. Methodenwahl: Muss es überhaupt KI sein?
 

@@ -1,0 +1,47 @@
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBS – Lernportal KI-Manager</title>
+<meta name="description" content="Öffentliche Lernunterlagen und interaktive Labore für den KI-Manager-Kurs.">
+<style>
+:root{color-scheme:light;--bg:#f4f6f2;--paper:#fff;--ink:#1d3438;--soft:#516a6b;--green:#146b65;--line:#d5e0dc;--sand:#f5e9d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,Arial,sans-serif}
+a{color:inherit}a:focus-visible{outline:3px solid #b37838;outline-offset:3px}.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header{background:#18383c;color:#fff;padding:22px 0}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.03em;font-size:23px}header span{font-size:14px;color:#c9e2dd}
+main{padding:48px 0 64px}h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,57px);font-weight:500;line-height:1.13;letter-spacing:-.03em}.intro{max-width:650px;color:var(--soft);margin-top:16px;font-size:18px}
+.hero{margin-top:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr minmax(215px,30%);gap:30px;padding:32px;align-items:center;box-shadow:0 8px 32px #1e3d3610}
+.hero h2{font-size:30px;line-height:1.22}.hero p{margin:12px 0 20px;color:var(--soft)}.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;padding:11px 18px;font-weight:700;font-size:16px;border:1px solid var(--green);border-radius:8px;color:var(--green)}.primary{background:var(--green);color:white}.btn:hover{box-shadow:0 0 0 2px #146b6533}
+.book{background:#e2eee8;border:1px solid #b9d1c9;border-left:8px solid var(--green);padding:24px;border-radius:4px 12px 12px 4px;box-shadow:6px 6px 0 #cddcd7;min-height:180px;display:flex;flex-direction:column;justify-content:center}.book small{color:var(--soft);font-size:13px}.book strong{font-family:Georgia,serif;font-size:24px;line-height:1.2;margin:13px 0}.book span{font-size:14px}
+.section{margin:42px 0 15px;font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lab{display:flex;flex-direction:column;gap:10px;padding:22px;background:white;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:220px}.lab:hover{border-color:var(--green);box-shadow:0 4px 12px #146b6515}.lab h3{line-height:1.2;font-size:20px}.lab p{color:var(--soft);font-size:15px}.lab b{margin-top:auto;color:var(--green);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft);padding:20px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:22px}.book{min-height:0}.grid{grid-template-columns:1fr}.lab{min-height:0}main{padding:30px 0 42px}.wrap{padding:0 17px}}
+</style>
+</head><body>
+<header><div class="wrap header-inner"><div class="brand">WBS · KI-Manager</div><span>Öffentlicher Lernbereich</span></div></header>
+<main class="wrap">
+<h1>Lernen. Verstehen.<br>Anwenden.</h1>
+<p class="intro">Das gemeinsame Lernportal für den KI-Manager-Kurs. Öffne das Master-Skript und probiere die interaktiven Lernlabore direkt im Browser aus.</p>
+<article class="hero">
+<div><h2>Dein Master-Skript</h2><p>45 Seiten mit 16 Schaubildern, verständlichen Fachbegriffen, neuronalen Netzen, Hausaufgabe und Prüfungscheck. Unterricht vom 21. und 22. Dezember vollständig integriert (A–J). Stand 23.12.2026.</p>
+<div class="actions"><a class="btn primary" href="KI-Manager_Master-Skript_Abschlussfassung.pdf">PDF lesen</a><a class="btn" href="KI-Manager_Master-Skript_Abschlussfassung.docx" download="">Word herunterladen</a></div>
+</div><div class="book"><small>WBS · KI-MANAGER</small><strong>Das<br>Master-Skript</strong><span>45 Seiten · 16 Schaubilder</span></div>
+</article>
+<h2 class="section">Interaktive Lernlabore</h2>
+<div class="grid">
+<a class="lab" href="Weitere-Lernmaterialien/WBS_Deep_Learning_Labor.html"><h3>Neuronale Netze</h3><p>Trainiere ein Netz, verfolge die Gewichte und untersuche Overfitting.</p><b>Training starten →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/Testlabor_Anleitung.html"><h3>Testlabor-Anleitung</h3><p>Schritt für Schritt durch die Versuche und ihre Bedeutung.</p><b>Anleitung öffnen →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/KI_Projekt_Datenlabor.html"><h3>KI-Projekt-Datenlabor</h3><p>Use Case, Daten, Modelle und Bewertung praktisch bearbeiten.</p><b>Datenlabor öffnen →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html"><h3>Keras und TensorFlow</h3><p>Lernrate, Batches und Epochen vergleichen.</p><b>Lernlabor öffnen →</b></a><a class="lab" href="Weitere-Lernmaterialien/WBS_Clustering_Lernlabor.html"><h3>Clustering</h3><p>k-Means, DBSCAN und PCA ausprobieren.</p><b>Lernlabor öffnen →</b></a></div>
+<h2 class="section">Weitere Lernmaterialien</h2>
+<div class="grid"><a class="lab" href="Weitere-Lernmaterialien/KI-Manager_Transkript-Handout_21-22-12-2026.html"><h3>Transkript-Handout</h3><p>Ergänzung J zum Master-Skript; 14 Themen und Lernfragen.</p><b>Handout öffnen →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/"><h3>Gemeinsamer Materialordner</h3><p>Alle Lernmaterialien, Dokumente, Labore und Leitfäden an einem Ort.</p><b>Ordner öffnen →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/Homepage-Erstellung_einfacher_Leitfaden.pdf"><h3>Homepage-Erstellung einfacher Leitfaden</h3><p>Eine kostenfreie Homepage Schritt für Schritt erstellen.</p><b>PDF lesen →</b></a>
+<a class="lab" href="Weitere-Lernmaterialien/SupplierRisk_Multimodales_Prueflabor.html"><h3>SupplierRisk: Multimodales Prüflabor</h3><p>Übungen zu Regeln, Belegen und Gegenprüfung.</p><b>Prüflabor öffnen →</b></a>
+</div>
+</main>
+<footer><div class="wrap">Lernmaterial zur eigenständigen Prüfungsvorbereitung · Keine Anmeldung erforderlich · Kein offizieller Prüfungsfragenkatalog</div></footer>
+
+</body></html>
