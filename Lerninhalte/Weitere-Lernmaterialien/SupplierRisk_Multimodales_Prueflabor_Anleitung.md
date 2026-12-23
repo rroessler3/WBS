@@ -43,3 +43,8 @@ Das lokale Modul liefert vorbereitete, exportierbare Prüfbefunde mit Fall-ID, R
 - Keine realen persönlichen Daten, keine vertraulichen Referenzlösungen und keine Zugangsdaten im Repository.
 
 Quellverweise im Modul verweisen auf eigenständige öffentlich zugängliche Angebote. Vor Downloads und Weiterverwendung stets die jeweiligen Daten- und Einzellizenzen, Datenschutz und mögliche Kosten prüfen.
+
+
+## Fortsetzung: Unterrichtsauftrag vom 23.12.2026
+
+[Ergänzung K – Sprache, generative KI und Multimodalität](Weihnachtslabor_2026-12-23/Lernnachtrag_K.md) · [Interaktives QUATTRO-Weihnachtslabor](Weihnachtslabor_2026-12-23/QUATTRO_Weihnachtslabor_2026.html). Die drei neuen Lern-Praxisfälle sind keine unabhängigen Messungen und ändern weder das eingefrorene Regelwerk noch einen Freigabestatus.

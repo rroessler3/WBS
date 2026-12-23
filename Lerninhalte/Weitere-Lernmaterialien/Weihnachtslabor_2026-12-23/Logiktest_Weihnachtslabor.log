@@ -1,0 +1,18 @@
+PASS German tokens and punctuation
+PASS default cosine 0.5
+PASS tokens counted
+PASS synonyms different word forms
+PASS quantity contrast
+PASS identical
+PASS zero norm undefined
+PASS bag ignores order
+PASS text-only untrusted rendering
+PASS all technical checks remain HOLD
+PASS six quiz questions
+PASS all correct unlock greeting
+PASS changed answer updates score
+PASS reset quiz
+PASS print action
+PASS no APIs or external dependencies
+PASS embedded sample image
+17/17 local DOM/logic checks, not a browser or model benchmark.

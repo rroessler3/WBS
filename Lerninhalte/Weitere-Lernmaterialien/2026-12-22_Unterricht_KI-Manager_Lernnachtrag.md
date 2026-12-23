@@ -282,3 +282,8 @@ Rohdaten → Eingangskontrolle → strukturierte Daten und Provenienz → Erkenn
 - Persönliche Mitschnitte, Teilnehmeräußerungen, Namen, personenbezogene Angaben, persönliche Links und vertrauliche Referenzdaten sind nicht Bestandteil der öffentlichen Fassung.
 
 [Zur Übersicht der Lernmaterialien](README.md)
+
+
+## Fortsetzung: Unterrichtsauftrag vom 23.12.2026
+
+[Ergänzung K – Sprache, generative KI und Multimodalität](Weihnachtslabor_2026-12-23/Lernnachtrag_K.md) · [Interaktives QUATTRO-Weihnachtslabor](Weihnachtslabor_2026-12-23/QUATTRO_Weihnachtslabor_2026.html). Die drei neuen Lern-Praxisfälle sind keine unabhängigen Messungen und ändern weder das eingefrorene Regelwerk noch einen Freigabestatus.

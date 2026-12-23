@@ -4,12 +4,14 @@
 
 **[Lima-Lernportal öffnen](https://quattro-wbs.4lima.de/lernportal/)**
 
-- [Master-Skript PDF (45 Seiten, 16 Schaubilder, Ergänzungen A–J, Stand 23.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
+- [Master-Skript PDF (51 Seiten, 17 Schaubilder, Ergänzungen A–K, Stand 23.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
 - [Master-Skript Word](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.docx)
 - [Weitere Lernmaterialien – alle Labore und Leitfäden](Lerninhalte/Weitere-Lernmaterialien/)
 - [TensorFlow und Keras – Lernskript und Praxislabor (22.12.2026)](Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/)
 
 ### Interaktive Lernlabore
+
+- [QUATTRO-Weihnachtslabor: Sprache, generative KI und Multimodalität](Lerninhalte/Weitere-Lernmaterialien/Weihnachtslabor_2026-12-23/QUATTRO_Weihnachtslabor_2026.html)
 
 - [TensorFlow & Keras – interaktives Lernlabor mit Ratgeber](Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html)
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html)
