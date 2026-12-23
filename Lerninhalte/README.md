@@ -1,6 +1,6 @@
 # Öffentlicher Lernbereich – KI-Manager
 
-Master-Skript: 21.12.2026, 34 Seiten, 16 Schaubilder (Ergänzungen A–I). Ergänzung J: konsolidiertes Transkript-Handout für 21. und 22.12.2026, Stand 23.12.2026.
+Master-Skript: Stand 23.12.2026, 45 Seiten, 16 Schaubilder (Ergänzungen A–J). Das konsolidierte Transkript-Handout für 21. und 22.12.2026 ist vollständig integriert und zusätzlich separat verfügbar.
 
 - [Master-Skript PDF](KI-Manager_Master-Skript_Abschlussfassung.pdf)
 - [Master-Skript Word](KI-Manager_Master-Skript_Abschlussfassung.docx)

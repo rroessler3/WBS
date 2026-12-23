@@ -2,7 +2,7 @@
 
 Aktualisierte Lernfassung zum Unterricht vom 21. und 22.12.2026 (Stand 23.12.2026). Nur freigegebene Lernmaterialien; keine Originaltranskripte oder privaten Daten.
 
-- [Master-Skript (PDF)](KI-Manager_Master-Skript_Abschlussfassung.pdf) – 34 Seiten · 16 Schaubilder · inklusive Unterricht vom 21.12.2026
+- [Master-Skript (PDF)](KI-Manager_Master-Skript_Abschlussfassung.pdf) – 45 Seiten · 16 Schaubilder · Ergänzungen A–J · Stand 23.12.2026
 - [Master-Skript (Word)](KI-Manager_Master-Skript_Abschlussfassung.docx) – Bearbeitbare Lernfassung
 - [Transkript-Handout – Ergänzung J (HTML)](KI-Manager_Transkript-Handout_21-22-12-2026.html) – 14 Themenabschnitte, Rechenbeispiele und Lernfragen
 - [Transkript-Handout – Ergänzung J (Markdown)](2026-12-22_Unterricht_KI-Manager_Lernnachtrag.md) – konsolidierte und bearbeitbare Fassung
@@ -18,4 +18,4 @@ Aktualisierte Lernfassung zum Unterricht vom 21. und 22.12.2026 (Stand 23.12.202
 
 [Übersicht](index.html) · [Lernportal bei Lima](https://quattro-wbs.4lima.de/lernportal/)
 
-Das Master-Skript und die verlinkte Ergänzung J bilden gemeinsam den Lernstand. Aktualisierungen werden auf GitHub versioniert. GitHub-Uploads erscheinen erst nach Aktualisierung auf Lima.
+Das Master-Skript enthält die Ergänzung J vollständig. Das separat verlinkte Handout dient als zusätzliche Lernhilfe. Aktualisierungen werden auf GitHub versioniert. GitHub-Uploads erscheinen erst nach Aktualisierung auf Lima.
