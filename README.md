@@ -4,8 +4,9 @@
 
 **[Lima-Lernportal öffnen](https://quattro-wbs.4lima.de/lernportal/)**
 
-- [Master-Skript PDF (51 Seiten, 17 Schaubilder, Ergänzungen A–K, Stand 23.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
+- [Master-Skript PDF (59 Seiten, 17 Schaubilder, Ergänzungen A–L, Stand 23.12.2026)](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.pdf)
 - [Master-Skript Word](Lerninhalte/KI-Manager_Master-Skript_Abschlussfassung.docx)
+- [Ergänzung L – KI-Architekturen, Context Engineering und Validierung](Lerninhalte/Weitere-Lernmaterialien/KI-Manager_Lernnachtrag_L_2026-12-23.html)
 - [Weitere Lernmaterialien – alle Labore und Leitfäden](Lerninhalte/Weitere-Lernmaterialien/)
 - [TensorFlow und Keras – Lernskript und Praxislabor (22.12.2026)](Lerninhalte/Weitere-Lernmaterialien/Keras_TensorFlow_2026-12-22/)
 

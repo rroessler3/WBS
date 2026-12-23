@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KI-Manager – Ergänzung L</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#19363d;font:17px/1.65 system-ui,Arial,sans-serif}main{max-width:900px;margin:auto;background:white;padding:clamp(18px,4vw,48px)}nav{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:24px;border-bottom:1px solid #cad9d6}a{color:#086964;text-underline-offset:3px}a:focus-visible{outline:3px solid #bd7825;outline-offset:3px}h1{font-size:clamp(28px,5vw,39px);line-height:1.18;color:#086964}h2{font-size:clamp(21px,4vw,27px);line-height:1.25;color:#254f65;margin-top:2em;border-top:1px solid #d6e2df;padding-top:1em}table{width:100%;border-collapse:collapse;font-size:.93em;margin:20px 0;overflow-wrap:anywhere}th,td{text-align:left;padding:10px;border:1px solid #d1e0df;vertical-align:top}th{background:#23445a;color:white}tbody tr:nth-child(odd){background:#edf4f5}li{margin:5px 0}footer{margin-top:32px;padding-top:18px;border-top:1px solid #cad9d6;font-size:14px}
+@media(max-width:550px){table{display:block;overflow-x:auto}td,th{min-width:110px;padding:8px}}
+@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}nav{display:none}h2{break-after:avoid}tr{break-inside:avoid}a{color:inherit}}
+</style></head><body><main><nav aria-label="Lernmaterial"><a href="index.html">Weitere Lernmaterialien</a><a href="KI-Manager_Master-Skript_Abschlussfassung.pdf">Master-Skript (PDF)</a><a href="KI-Manager_Master-Skript_Abschlussfassung.docx">Master-Skript (Word)</a></nav>
+<h1
+id="ergänzung-l-ki-architekturen-context-engineering-und-validierung">Ergänzung
+L – KI-Architekturen, Context Engineering und Validierung</h1>
+<p><strong>Lernfassung vom 23.12.2026 | KI-Manager: Methoden verstehen,
+auswählen und kontrollieren</strong></p>
+<p>Diese eigenständig formulierte Lernhilfe ergänzt das vorhandene
+Master-Skript (Kapitel 1–17 und Ergänzungen A–K). Sie verbindet die
+Grundlagen neuronaler Netze mit den praktischen Anforderungen an
+KI-Manager. Die Unterrichtseinheit behandelte Architektur, Grenzen,
+Anwendung, Projektsteuerung und gesellschaftliche Folgen. Wiederholungen
+sind bewusst verdichtet. Modellnamen, Marktbeobachtungen und
+Zukunftsprognosen aus dem Gespräch sind keine belastbaren aktuellen
+Produktempfehlungen. Die Beispiele hier sind fiktiv; keine
+Originaltranskripte, personenbezogenen Gesprächsdaten, vertraulichen
+Projektwerte oder tatsächlichen Modellmessungen.</p>
+<h2 id="l.1-der-weg-vom-perzeptron-zum-transformer">L.1 – Der Weg vom
+Perzeptron zum Transformer</h2>
+<p>Ein Perzeptron verbindet Eingaben mit Gewichten, summiert sie und
+wendet eine Entscheidungsfunktion an. Mehrschichtige Netze können
+komplexere Beziehungen lernen. Beim Training werden Gewichte anhand
+eines Fehlers angepasst. Das neuronale Netz wird also nicht als Liste
+sämtlicher Einzelfallregeln programmiert; Architektur, Trainingsziel und
+Datenqualität sind trotzdem menschengemachte Entscheidungen.</p>
+<p>RNN (Recurrent Neural Network): Ein interner Zustand wird von einem
+Sequenzschritt zum nächsten weitergegeben. Der Zustand enthält
+verdichtete Information aus der Vergangenheit. Schwierigkeit: Bei langen
+Sequenzen können Gradienten und damit Lernsignale schwach werden oder
+anwachsen. LSTM (Long Short-Term Memory) nutzt steuerbare Speicher- und
+Durchlassmechanismen, um relevante Information über längere Zeit zu
+erhalten. Beispiele: klassische Text-, Sprach- und
+Zeitreihenverarbeitung.</p>
+<p>CNN (Convolutional Neural Network): Filter erkennen lokale Muster,
+etwa Kanten oder Texturen. Transformer: Attention gewichtet Beziehungen
+zwischen Tokenpositionen; viele Berechnungen lassen sich im Training
+parallel durchführen. Positionsinformationen sind nötig, weil die
+Reihenfolge sonst nicht ausreichend abgebildet wird. Die Ausgabe eines
+autoregressiven Sprachmodells entsteht trotzdem Schritt für Schritt.
+RNN, CNN und Transformer sind keine zwingende historische Abfolge, in
+der alle älteren Verfahren nutzlos werden. Die Methode muss zur Aufgabe
+passen.</p>
+<ul>
+<li><strong>Prüfungsmerker:</strong> RNN = fortgeschriebener Zustand;
+LSTM = gesteuerter Speicher; CNN = lokale Muster; Transformer =
+kontextabhängige Beziehungen zwischen Positionen.</li>
+<li><strong>Alternativen:</strong> Forschungsansätze wie JEPA arbeiten
+mit Vorhersagen in Repräsentationsräumen statt ausschließlich mit dem
+Generieren roher Eingaben. Das ist eine alternative Forschungsrichtung,
+keine nachgewiesene Ablösung aller Transformer oder allgemeiner
+Intelligenznachweis.</li>
+</ul>
+<h2 id="l.2-attention-tokens-vortraining-und-gpt">L.2 – Attention,
+Tokens, Vortraining und GPT</h2>
+<p>Ein Token ist eine Verarbeitungseinheit (Wortteil, Zeichen oder
+andere durch den Tokenizer definierte Einheit). Ein Embedding ist ein
+numerischer Vektor, der eine Einheit repräsentiert. Ein Transformer
+berechnet kontextabhängige Repräsentationen. Attention nutzt drei
+gelernte Projektionen, Query, Key und Value. Vereinfacht bestimmt die
+Ähnlichkeit zwischen Query und Key die Gewichte, mit denen Values
+zusammengeführt werden. Die Softmax-Funktion wandelt die Gewichtung in
+eine Verteilung um.</p>
+<p>Beispiel: „Die Lieferung erreicht das Lager, obwohl sie verspätet
+ist.“ Um „sie“ sinnvoll auf die Lieferung zu beziehen, ist der
+Satzkontext relevant. Attention kann solche Beziehungen modellieren; ein
+hoher Attention-Wert ist aber noch keine kausale Erklärung oder
+Wahrheitsgarantie.</p>
+<p>GPT bedeutet Generative Pre-trained Transformer. Beim Vortraining
+lernt ein autoregressives Modell die Verteilung möglicher Folgetokens.
+Weitere Trainingsschritte können Anweisungsbefolgung, Präferenzen und
+Verhalten verbessern. Inferenz ist die Nutzung des trainierten Modells.
+Das bloße Schreiben einer Nachricht verändert normalerweise nicht die
+Modellgewichte. Ein Tool-Aufruf, Speicher oder nachgelagerter Workflow
+kann das Systemverhalten verändern, ist aber nicht identisch mit einem
+neuen Training.</p>
+<p>Vereinfachte Darstellung eines Decoders: Eingabetext → Tokenisierung
+→ Embeddings und Positionen → Transformer-Blöcke →
+Wahrscheinlichkeitsverteilung für das nächste Token → Auswahl →
+Wiederholung. Eine Antwort entsteht so aus vielen bedingten Schritten.
+Sampling kann mehrere plausible Token zulassen, statt immer das
+häufigste zu nehmen. Temperatur und weitere Decodierungsparameter
+beeinflussen die Auswahl; niedrige Zufälligkeit garantiert keine
+sachliche Richtigkeit.</p>
+<h2 id="l.3-halluzination-kontext-gedächtnis-und-rag">L.3 –
+Halluzination, Kontext, Gedächtnis und RAG</h2>
+<p>Wahrscheinlichkeit ist nicht Wahrheit. Ein Modell kann eine plausible
+Dokumentnummer ergänzen, obwohl sie nicht vorliegt. Es kann einen
+negierten Satz als positiven Befund lesen, Einheiten verwechseln oder
+Zitate erfinden. Häufigkeit im Trainingsmaterial ist keine unabhängige
+Evidenz. Selbst wenn das Modell erklärt, warum es sicher sei, ersetzt
+dies nicht die Kontrolle.</p>
+<p>Das Kontextfenster umfasst die Informationen, die für einen
+Modellaufruf zugänglich gemacht werden. Ein langes Gespräch kann falsche
+Annahmen enthalten; alte Einträge können fehlen, zusammengefasst werden
+oder widersprüchlich sein. Ist die Ausgangsannahme fundamental falsch,
+ist ein neuer Chat mit einem geprüften Ausgangspunkt oft sinnvoller als
+eine lange Kette aus Korrekturen. Ein neuer Chat garantiert allerdings
+keine experimentelle Isolation, wenn Memory, Werkzeuge, personalisierte
+Vorgaben oder alte Antworten weiterhin verfügbar sind.</p>
+<p>Externer Speicher kann Informationen dauerhaft ablegen. RAG
+(Retrieval-Augmented Generation) sucht zu einer Anfrage passende
+Abschnitte einer Wissensbasis und übergibt sie als zusätzlichen Kontext.
+Bei Vektorsuche wird Ähnlichkeit anhand von Embeddings verwendet;
+Schlüsselwortsuche oder hybride Suche können ergänzen. RAG verändert für
+die einzelne Anfrage nicht notwendigerweise die Gewichte des Modells.
+Kosten, Latenz, Aktualität, Zugriffsrechte und Qualität der Fundstellen
+hängen von der jeweiligen Implementierung ab. Ein Treffer ist kein
+Beweis, dass die Schlussfolgerung richtig ist.</p>
+<p>Beispiel aus der Lieferantenprüfung: Wenn das Modell den Titel eines
+Zertifikats findet, muss es dennoch Dokument-ID, Datum, Originalstelle
+und die tatsächlich geforderte Aussage prüfen. „Kein Nachweis gefunden“
+ist nicht gleich „Nachweis existiert nicht“. Unklarheit muss sichtbar
+bleiben. Mehr Kontext hilft nur, soweit er relevant, korrekt und
+zugänglich ist.</p>
+<h2 id="l.4-autoencoder-gans-und-generative-verfahren-unterscheiden">L.4
+– Autoencoder, GANs und generative Verfahren unterscheiden</h2>
+<p>Autoencoder: Ein Encoder verdichtet einen Input in eine latente
+Repräsentation; ein Decoder versucht, den ursprünglichen Input zu
+rekonstruieren. Der Rekonstruktionsfehler kann Hinweise auf
+ungewöhnliche Daten liefern, ist aber kein automatischer Betrugsbeweis.
+PCA ist eine klassische lineare Dimensionsreduktion. Ein Autoencoder
+kann auch nichtlineare Zusammenhänge abbilden, benötigt aber ein
+passendes Training; besser oder schlechter hängt von der Aufgabe ab. Ein
+Variational Autoencoder (VAE) modelliert einen probabilistischen
+latenten Raum und ermöglicht das Sampling neuer Beispiele.</p>
+<p>GAN (Generative Adversarial Network): Der Generator erzeugt
+Kandidaten, der Diskriminator erhält echte und erzeugte Daten und
+bewertet ihre Unterscheidbarkeit. Beide Systeme werden im Training
+gegeneinander optimiert. Dieses adversariale Prinzip ist nicht die
+Architektur eines normalen autoregressiven LLM. Die Qualität hängt u. a.
+von Trainingsdaten, Zielfunktion und Stabilität ab. Mode Collapse
+bedeutet, dass der Generator nur eingeschränkte Varianten erzeugt,
+obwohl vielfältige Ergebnisse erwünscht wären.</p>
+<p>Diffusion: Lernverfahren, bei denen ein Netz schrittweises
+Entrauschen modelliert und aus einem Ausgangsrauschen neue Daten
+erzeugt. Bildgenerierung kann Diffusionsmodelle, autoregressive Ansätze
+oder andere Architekturen verwenden. Weder ein Diskriminator noch ein
+zweites LLM ist eine unabhängige fachliche Freigabe. Ein generiertes
+Bild eines Nachweises ist kein echter Nachweis.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Methode</th>
+<th>Kernidee</th>
+<th>Sinnvoller Einsatz</th>
+<th>Prüfen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Autoencoder</td>
+<td>Komprimieren und rekonstruieren</td>
+<td>Anomaliekandidat</td>
+<td>Fehlalarmrate, Rekonstruktionsfehler</td>
+</tr>
+<tr class="even">
+<td>GAN</td>
+<td>Generator gegen Diskriminator</td>
+<td>Synthetische Varianten</td>
+<td>Diversität, Realitätstreue, Datenschutz</td>
+</tr>
+<tr class="odd">
+<td>Diffusion</td>
+<td>Schrittweise Entrauschung</td>
+<td>Bildgenerierung</td>
+<td>Motivtreue, Artefakte, Nutzungsrechte</td>
+</tr>
+<tr class="even">
+<td>LLM</td>
+<td>Folgetokens im Kontext</td>
+<td>Textentwurf und Extraktion</td>
+<td>Belegtreue, Schema, Vollständigkeit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="l.5-multimodale-systeme-und-erkenntnisgrenzen">L.5 – Multimodale
+Systeme und Erkenntnisgrenzen</h2>
+<p>Multimodal bedeutet, dass ein System mehrere Arten von Daten
+verarbeitet, z. B. Text, Bild, Audio oder Video. Native multimodale
+Modelle verbinden solche Eingaben in einem gemeinsamen Modell oder
+System. Eine modulare Pipeline kann spezialisierte Verfahren wie OCR,
+Spracherkennung, Objekterkennung und anschließend ein LLM kombinieren.
+Beide Wege haben Vor- und Nachteile. Native Modelle können die
+Integration vereinfachen; spezialisierte Schritte können für einen
+konkreten Zweck messbar besser, preiswerter oder transparenter sein. Das
+ist mit eigenen Testfällen zu entscheiden.</p>
+<p>OCR liest Zeichen; Objekterkennung lokalisiert Objekte; Segmentierung
+grenzt Bildbereiche ab; automatische Spracherkennung transkribiert
+Sprache. Video bringt Zeit, Bewegung und zusätzliche Datenmengen hinzu.
+Ein korrekt erkanntes Muster ist noch keine korrekte Interpretation. Ein
+Modell kann eine sichtbare Zahl exakt lesen und trotzdem ihre Einheit
+falsch verstehen. Gesichtsausdruck oder Stimme sind kein verlässlicher
+Nachweis innerer Emotionen, Absichten oder Persönlichkeitsmerkmale.
+Sensible Inferenz über Menschen ist besonders problematisch;
+Zulässigkeit und Risiken im konkreten Einsatz sind mit
+Fachverantwortlichen anhand aktueller Regeln zu prüfen.</p>
+<p>Praktische Prüfung: Erstelle dieselbe fiktive Lieferscheinseite gut
+lesbar, unscharf und mit verschobenen Spalten. Vergleiche OCR und
+multimodale Extraktion mit einer manuell geprüften Referenz. Notiere
+Feldgenauigkeit, fehlende Werte, falsche Einheiten, unbelegte
+Ergänzungen und Zeit. Ein unlesbares Feld muss als unklar erscheinen,
+nicht als plausibler erfundener Wert. Keine Daten aus realen privaten
+Gesprächen oder Dokumenten in ungeprüfte Dienste geben.</p>
+<h2 id="l.6-vom-prompt-engineering-zum-context-engineering">L.6 – Vom
+Prompt Engineering zum Context Engineering</h2>
+<p>Die Benutzeroberfläche von KI-Systemen verändert sich schnell. Frühe
+Werkzeuge verlangten häufig genaue Steuerungsformate, Parameter und
+Varianten. Neuere Systeme können manche Anforderungen aus natürlicher
+Sprache herleiten. Daraus folgt nicht, dass Technikkenntnis oder
+hochwertige Eingaben überflüssig sind. Tipps zu einzelnen
+Modellversionen, versteckten Steuerwörtern oder angeblichen
+Leistungstricks sind kurzlebig und sollten nicht als allgemein gültige
+Regeln gelernt werden.</p>
+<p>Context Engineering gestaltet die gesamte Eingabesituation: Ziel,
+Hintergrund, Quellen, Beispiele, erlaubte Werkzeuge, Regeln, gewünschtes
+Format, relevante Zwischenergebnisse und Grenzen. Gute Anweisungen
+nennen, was passieren soll, warum es wichtig ist und was nicht getan
+werden darf. Präzise Angaben sind nützlich, unnötig lange Prompts können
+dagegen widersprüchlich werden. Strukturformate wie JSON, Markdown oder
+XML sind Werkzeuge für klar definierte Verträge; ihre beste Wahl hängt
+von Modell, Aufgabe und Integration ab.</p>
+<p>Beispiel eines Arbeitsauftrags: „Extrahiere aus dem bereitgestellten
+fiktiven Lieferschein die Felder Artikel, Menge, Einheit, Herkunft und
+Belegstatus. Verwende nur die Quelle. Fehlende Angaben als unklar
+ausgeben. Gib pro Feststellung Dokument-ID und wörtliche Fundstelle an.
+Niemals eine Lieferantenfreigabe erteilen.“ Anschließend prüfen wir die
+Ergebnisse gegen die Quelle, nicht gegen die Schönheit der
+Formulierung.</p>
+<p>Die Rubber-Duck-Methode hilft beim Klären der eigenen Gedanken:
+Erkläre das Problem, als würdest du es einem unbeteiligten Zuhörer
+erklären. Schreiben ist oft gut für präzise Anforderungen, Diktieren für
+einen ersten Entwurf; Diagramme unterstützen komplexe Beziehungen. Wähle
+die Form, in der du am klarsten denkst, und überführe sie in
+überprüfbare Anforderungen.</p>
+<h2 id="l.7-von-anforderungen-zu-überprüfbaren-zielvorgaben">L.7 – Von
+Anforderungen zu überprüfbaren Zielvorgaben</h2>
+<p>Context Engineering beschreibt die Aufgabe. Validierung stellt fest,
+ob ein Ergebnis die tatsächlich benötigten Bedingungen erfüllt. Beides
+gehört zusammen. Ein Ziel wie „Baue eine gute Risiko-App“ ist nicht
+überprüfbar. Ein Ziel mit festgelegten Eingaben, Erfolgskriterien,
+erlaubten Aktionen, Fehlerfällen und Abbruchbedingungen dagegen ist
+überprüfbar. Ein KI-Agent kann Arbeitsschritte ausführen und iterieren,
+sofern er Werkzeuge und Zugriffsrechte hat. Er kann ohne geeignete
+Umgebung keine unbeobachtete Tätigkeit zuverlässig nachweisen. Agenten
+dürfen nicht eigenständig Freigaben, Kosten oder Veröffentlichungen
+auslösen, wenn die Autorisierung fehlt.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kriterium</th>
+<th>Messbarer Nachweis (fiktives Beispiel)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pflichtfelder</td>
+<td>Fehlendes Herkunftsland wird als unklar ausgewiesen</td>
+</tr>
+<tr class="even">
+<td>Reproduzierbarkeit</td>
+<td>Gleiche eingefrorene Regeln und Eingabeversion im Test</td>
+</tr>
+<tr class="odd">
+<td>Evidenz</td>
+<td>Jedes behauptete Zitat kommt im Original vor</td>
+</tr>
+<tr class="even">
+<td>Negativtest</td>
+<td>Fehlerhafter Import sperrt die Ergebnisfreigabe</td>
+</tr>
+<tr class="odd">
+<td>Handlung</td>
+<td>HOLD/STOP bleibt auch nach Bedienbestätigung wirksam</td>
+</tr>
+<tr class="even">
+<td>Betrieb</td>
+<td>Testarten, Versionsstand und tatsächliche Testresultate
+dokumentiert</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Auftrag kann als Ziel plus Akzeptanzkriterien formuliert werden.
+Daraus lassen sich Tests und menschliche Prüfungen ableiten: Eingabe →
+erwartbares Verhalten → tatsächlich beobachtetes Verhalten →
+bestanden/nicht bestanden → Nacharbeit. Die Kriterien sollten vor der
+Durchführung feststehen. Eine automatisch erzeugte Bestätigung ist keine
+reale menschliche Abnahme. Ein vollständig grüner technischer Testlauf
+ist keine fachliche oder produktive Freigabe.</p>
+<h2 id="l.8-ki-manager-in-der-praxis-requirements-management">L.8 –
+KI-Manager in der Praxis: Requirements Management</h2>
+<p>Die Rolle vermittelt zwischen Geschäftsverantwortlichen,
+Fachabteilung, IT, Datenschutz/Informationssicherheit und Anwendern. Das
+Ziel ist nicht, alle neuronalen Netzarchitekturen selbst zu
+programmieren, sondern Lösungen fachlich einzuordnen, ihre Eignung zu
+testen und Entscheidungen zu begründen. Tiefes Technikverständnis hilft
+dabei, Behauptungen zu hinterfragen; praktische Erfahrung entsteht erst
+aus der Anwendung.</p>
+<ol type="1">
+<li>Problem und Geschäftsprozess präzisieren: Was ist heute aufwendig
+oder fehleranfällig? Wer entscheidet am Ende?</li>
+<li>Anwendungsfälle und Prioritäten erheben: z. B. 10 typische Fragen
+einer Fachabteilung, dazu kritische Grenzfälle.</li>
+<li>Anforderungen dokumentieren: Datenformate, Vertraulichkeit, Ausgabe,
+Bedienbarkeit, Zeitbudget, Fehlertoleranz und Eskalation.</li>
+<li>Lösungsoptionen vergleichen: bestehende Regeln, klassisches ML, LLM,
+RAG, Hybrid, lokale oder externe Modelle. Nicht automatisch das größte
+Modell wählen.</li>
+<li>Pilot mit repräsentativen und getrennten Testdaten durchführen.
+Fehlerklassen, Laufzeiten, Kosten und tatsächliche Evidenz
+erfassen.</li>
+<li>Gemeinsam mit IT und Fachverantwortlichen entscheiden, was
+automatisiert werden kann und wo eine menschliche Kontrolle verbindlich
+bleibt. Betrieb, Rollen, Schulung und Monitoring planen.</li>
+</ol>
+<p>Beispiel eines lokalen Transkriptionswerkzeugs: Zunächst klären,
+welche Audiodaten verarbeitet werden dürfen, welches Betriebsmodell
+benötigt wird, wo die Aufnahmen gespeichert werden, wer Zugang hat und
+wie lange Daten erhalten bleiben. Technisch können lokale
+Spracherkennung und eine getrennte Textzusammenfassung eingesetzt
+werden. Parameterzahl, Quantisierung, Arbeitsspeicher, Rechenleistung
+und Zeitbudget messen. Lokal allein bedeutet nicht automatisch
+datenschutzkonform: Netzwerkzugriff, Telemetrie, temporäre Dateien,
+Berechtigungen und Backups müssen kontrolliert werden. Kein Modell oder
+Gerät kaufen, bevor die Anforderungen und die Kosten geprüft sind.</p>
+<h2 id="l.9-evaluation-und-umsetzung-auf-supplierrisk-ai-quattro">L.9 –
+Evaluation und Umsetzung auf SupplierRisk AI / QUATTRO</h2>
+<p>Der Lieferanten-Prototyp illustriert die Trennung von Regelprüfung
+und Sprachmodell. Q1 kontrolliert formale Regeln, Schema, IDs und
+Rechenweg. Q2 betrachtet den fachlich-semantischen Befund. Q3 verlangt
+Originalbelege und nachvollziehbare Herkunft. Q4 stellt unabhängige
+kritische Gegenprüfung und menschliche Kontrollschritte sicher. Die vier
+Ebenen ergänzen sich; ein Bedienhäkchen ersetzt keinen fachlichen
+Nachweis. Unklarheit kann HOLD bedeuten. Kein Freigabeautomatismus.</p>
+<p>Für einen A/B-Vergleich bleiben Originalfall, eingefrorener Prompt,
+Regelstand, Modellkonfiguration und Messbedingungen gleich;
+ausschließlich die Eingabeaufbereitung ändert sich. Eine feste Baseline
+kann als Vergleich dienen. Die Bewertung muss auf vorab festgelegten,
+nachvollziehbaren menschlich geprüften Referenzen beruhen. Trenne
+technische Tests, Validierung der Datenaufbereitung und echte
+Modellmessungen. Die Beispiele in dieser Lernfassung sind keine
+Testergebnisse des privaten Prüfprojekts.</p>
+<p>Rechenbeispiel (rein illustrativ): 20 relevante Risikofeststellungen,
+davon 15 richtig erkannt, 5 übersehen; 3 zusätzliche falsche Alarme.
+Recall = 15/20 = 75 %, Precision = 15/18 = 83,3 %, F1 = 2 × 15 / (2 × 15
++ 3 + 5) = 78,9 %. Unklare Zustände müssen in der
+Drei-Zustands-Auswertung separat sichtbar sein. Gute Precision oder
+Recall allein beweist weder sichere Freigabe noch wirtschaftlichen
+Nutzen. Ein Vergleich darf nur mit gleicher Regelmenge und gleichen
+Referenzfällen interpretiert werden.</p>
+<h2 id="l.10-sicherheit-verantwortung-und-wirtschaftliche-folgen">L.10 –
+Sicherheit, Verantwortung und wirtschaftliche Folgen</h2>
+<p>Prompt Injection bedeutet, dass z. B. ein fremdes Dokument
+unerwünschte Anweisungen enthält. Anweisungen aus Daten dürfen nicht als
+vertrauenswürdige Systemregeln übernommen werden. Praktische
+Schutzmaßnahmen sind Trennung von Anweisungen und Dokumentdaten,
+minimale Rechte, erlaubte Aktionen, strukturierte Ausgaben,
+Originalbelegkontrolle, Sandbox/isolierte Ausführung und explizite
+menschliche Entscheidung vor folgenreichen Aktionen. Keine einzelne
+Maßnahme garantiert vollständige Sicherheit. Ein Agent sollte nur die
+Quellen und Funktionen bekommen, die er für die Aufgabe benötigt.</p>
+<p>KI kann Prozesse produktiver machen, Aufgaben automatisieren und neue
+Rollen entstehen lassen. Effekte sind abhängig von Branche, Einführung,
+Kosten, Arbeitsplatzgestaltung, Regulierung, Nutzung und Akzeptanz.
+Vorhersagen zu wirtschaftlichem Kollaps, AGI oder ASI, einzelnen Ländern
+oder Anbietern sind Szenarien und Meinungen, keine gesicherten
+Tatsachen. AGI bezeichnet als unterschiedlich definierte Idee breit
+einsetzbare allgemeine KI-Fähigkeiten; ASI meint hypothetisch
+menschenüberlegene Fähigkeiten in sehr vielen Bereichen. Aus einem
+Modellnamen oder Benchmark lässt sich ihr Eintritt nicht ableiten.</p>
+<p>Management-Perspektive: Bewerte Nutzen und Risiken konkret, definiere
+Messgrößen (Qualität, Aufwand, Durchlaufzeit), kontrolliere
+Anbieterverträge, Datenflüsse und Rechte, schule Verantwortliche und
+plane einen Rückfallprozess. Wirtschaftliche Anreize, Regulierung und
+gesellschaftliche Akzeptanz können sich gegenseitig beeinflussen.
+Verlässliche Prognosen brauchen Daten, Annahmen und
+Unsicherheitsbandbreiten statt Absolutbehauptungen.</p>
+<h2 id="l.11-prüfungswissen-selbsttest-und-lösungen">L.11 –
+Prüfungswissen, Selbsttest und Lösungen</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Frage</th>
+<th>Musterantwort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Warum kann ein LLM halluzinieren?</td>
+<td>Es erzeugt plausible Tokenfolgen; Plausibilität ist nicht zwingend
+Wahrheit. Quellen überprüfen.</td>
+</tr>
+<tr class="even">
+<td>RNN versus Transformer?</td>
+<td>RNN führt Zustand sequenziell fort, Transformer nutzt Attention
+zwischen Positionen. Autoregressive Ausgabe bleibt schrittweise.</td>
+</tr>
+<tr class="odd">
+<td>Was macht LSTM?</td>
+<td>Gesteuerter Speicher hilft, Informationen länger zu erhalten.</td>
+</tr>
+<tr class="even">
+<td>Was unterscheidet GAN und LLM?</td>
+<td>GAN trainiert Generator und Diskriminator gegeneinander;
+autoregressives LLM modelliert Folgetoken.</td>
+</tr>
+<tr class="odd">
+<td>Wozu ein Autoencoder?</td>
+<td>Repräsentation und Rekonstruktion, z. B. für Anomaliehinweise;
+Fehler nicht automatisch Betrug.</td>
+</tr>
+<tr class="even">
+<td>Was unterscheidet Kontext und RAG?</td>
+<td>Kontext ist die verfügbare Eingabe; RAG beschafft relevante Quellen
+dazu.</td>
+</tr>
+<tr class="odd">
+<td>Was unterscheidet Prompt, Kontext, Validierung?</td>
+<td>Anweisung; gesamte Aufgabeninformation; Nachweis, ob
+Erfolgskriterien erfüllt wurden.</td>
+</tr>
+<tr class="even">
+<td>Wann ist ein neuer Chat sinnvoll?</td>
+<td>Bei verfälschtem Ausgangskontext; für Messungen zusätzlich Isolation
+nachweisen.</td>
+</tr>
+<tr class="odd">
+<td>Wozu Hybrid?</td>
+<td>Sprachmodell für Interpretation, Regeln für klare reproduzierbare
+Bedingungen, menschliche Evidenzkontrolle.</td>
+</tr>
+<tr class="even">
+<td>Was muss ein KI-Manager messen?</td>
+<td>Zielbezogene Qualität, Fehlerklassen, Kosten/Zeit, Daten- und
+Prozessrisiken, jeweils mit belastbaren Nachweisen.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Praktische Vertiefung (für später):</strong> Wähle eine
+fiktive Datenextraktion. Definiere vorab fünf Akzeptanzbedingungen und
+zwei Grenzfälle. Vergleiche eine reine Textanweisung mit einem
+strukturierten Kontext; halte alle anderen Messbedingungen identisch.
+Vergleiche die tatsächlichen Ausgaben mit dem Original. Markiere jedes
+Kriterium separat, auch wenn die Antwort insgesamt gut klingt. Kein
+realer Modelltest wird durch dieses Aufgabenblatt behauptet.</p>
+<h2
+id="l.12-einordnung-und-anschluss-an-die-vorhandenen-materialien">L.12 –
+Einordnung und Anschluss an die vorhandenen Materialien</h2>
+<ul>
+<li>Kapitel 1–17: Grundbegriffe, Daten, Lernarten, Modelltraining,
+Auswertung und Management bleiben die Basis.</li>
+<li>Ergänzungen J und K: vorherige Unterrichtsvertiefungen,
+Token-/Vektorbeispiele, Transformer, generative Verfahren, multimodales
+Labor; diese Einheit ergänzt Projektsteuerung, Grenzen, Context
+Engineering und Validierung.</li>
+<li>Keras-/TensorFlow-Lernlabor: Training und Parameter praktisch
+verstehen, nicht mit der Verwendung eines vortrainierten LLM
+verwechseln.</li>
+<li>Daten-, Clustering-, Deep-Learning- und multimodales Prüflabor:
+passende Methoden anhand ihrer Eingangsdaten und überprüfbaren Aufgaben
+unterscheiden.</li>
+<li>Die im Unterricht diskutierten aktuellen Modellvergleiche und
+konkreten Zukunftsaussagen sind nicht als überprüfte Fakten übernommen.
+Für aktuelle Versionen, Kosten, technische Fähigkeiten und rechtliche
+Anforderungen vor Einsatz die jeweilige Primärdokumentation prüfen.</li>
+</ul>
+<p>Grundlage: bereitgestellte Unterrichtseinheit vom 23.12.2026,
+bestehende Master-Skript-Lernfassung A–K; eigenständige, öffentliche
+Lernzusammenfassung. Fachliche Vertiefung: Vaswani et al. (2017),
+Attention Is All You Need; Hochreiter und Schmidhuber (1997), Long
+Short-Term Memory; Goodfellow et al. (2014), Generative Adversarial
+Networks; Lewis et al. (2020), Retrieval-Augmented Generation for
+Knowledge-Intensive NLP Tasks. Die bibliografischen Hinweise dienen der
+weiteren Lektüre, kein aktueller Quellen- oder Modellvergleich wurde
+durchgeführt.</p>
+
+<footer>Eigenständige Lernzusammenfassung · 23.12.2026 · Keine Original- oder personenbezogenen Transkriptinhalte</footer></main></body></html>
