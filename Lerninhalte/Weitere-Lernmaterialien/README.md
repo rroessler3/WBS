@@ -1,9 +1,13 @@
 # Weitere Lernmaterialien
 
-Aktualisierte Lernfassung zum Unterricht vom 21.12.2026. Nur freigegebene Lernmaterialien; keine Originaltranskripte oder privaten Daten.
+Aktualisierte Lernfassung zum Unterricht vom 21. und 22.12.2026 (Stand 23.12.2026). Nur freigegebene Lernmaterialien; keine Originaltranskripte oder privaten Daten.
 
 - [Master-Skript (PDF)](KI-Manager_Master-Skript_Abschlussfassung.pdf) – 34 Seiten · 16 Schaubilder · inklusive Unterricht vom 21.12.2026
 - [Master-Skript (Word)](KI-Manager_Master-Skript_Abschlussfassung.docx) – Bearbeitbare Lernfassung
+- [Transkript-Handout – Ergänzung J (HTML)](KI-Manager_Transkript-Handout_21-22-12-2026.html) – 14 Themenabschnitte, Rechenbeispiele und Lernfragen
+- [Transkript-Handout – Ergänzung J (Markdown)](2026-12-22_Unterricht_KI-Manager_Lernnachtrag.md) – konsolidierte und bearbeitbare Fassung
+- [Keras-/TensorFlow-Lernlabor](Keras_TensorFlow_2026-12-22/Keras_TensorFlow_Lernlabor.html) – Lernparameter praktisch vergleichen
+- [Keras-/TensorFlow-Skript](Keras_TensorFlow_2026-12-22/KI-Manager_Keras_TensorFlow_Skript.md)
 - [KI-Projekt-Datenlabor](KI_Projekt_Datenlabor.html) – Daten aufbereiten und Methoden bewerten
 - [Neuronale Netze](WBS_Deep_Learning_Labor.html) – Netz trainieren und Modellqualität prüfen
 - [Clustering-Lernlabor](WBS_Clustering_Lernlabor.html) – k-Means, DBSCAN und PCA interaktiv vergleichen
@@ -14,4 +18,4 @@ Aktualisierte Lernfassung zum Unterricht vom 21.12.2026. Nur freigegebene Lernma
 
 [Übersicht](index.html) · [Lernportal bei Lima](https://quattro-wbs.4lima.de/lernportal/)
 
-Neue Unterrichtsinhalte werden im Master-Skript ergänzt; die freigegebene Version wird auf GitHub und Lima aktualisiert. GitHub-Uploads erscheinen erst nach Aktualisierung auf Lima.
+Das Master-Skript und die verlinkte Ergänzung J bilden gemeinsam den Lernstand. Aktualisierungen werden auf GitHub versioniert. GitHub-Uploads erscheinen erst nach Aktualisierung auf Lima.
